@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-zone-dark: #1c1c1c;
+  --color-zone-gray: #e5e7eb;
+  --color-zone-panel: #ffffff;
+  --color-zone-green: #4ade80;
+  --color-zone-green-dark: #15803d;
+  --color-zone-alert: #d97706;
+  --color-zone-border: #9ca3af;
+
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+  @apply bg-zone-gray text-gray-800;
+}
+
+input, select, textarea {
+  @apply rounded-none border-zone-border focus:ring-zone-green focus:border-zone-green;
+}
+
+button {
+  @apply rounded-sm tracking-wide uppercase font-bold;
+}

@@ -1,0 +1,52 @@
+<div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
+  <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+    <h2 class="mt-10 text-center text-3xl font-bold tracking-tight text-gray-900 uppercase">
+      Nowy Użytkownik
+    </h2>
+    <p class="text-center text-sm text-gray-500 font-mono mt-2">
+      Utwórz profil w bazie danych ZoneLog.
+    </p>
+  </div>
+
+  <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+    <div class="bg-white p-8 border border-gray-400 shadow-lg">
+      <form class="space-y-6" (ngSubmit)="onRegister()">
+        
+        <div>
+          <label for="name" class="block text-sm font-mono font-medium leading-6 text-gray-900 uppercase">Kryptonim / Imię</label>
+          <div class="mt-2">
+            <input [(ngModel)]="registerObj.name" name="name" id="name" type="text" required 
+                   class="block w-full border-0 py-2 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6">
+          </div>
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-mono font-medium leading-6 text-gray-900 uppercase">Email</label>
+          <div class="mt-2">
+            <input [(ngModel)]="registerObj.email" name="email" id="email" type="email" required 
+                   class="block w-full border-0 py-2 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6">
+          </div>
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-mono font-medium leading-6 text-gray-900 uppercase">Hasło</label>
+          <div class="mt-2">
+            <input [(ngModel)]="registerObj.password" name="password" id="password" type="password" required 
+                   class="block w-full border-0 py-2 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6">
+          </div>
+        </div>
+
+        <div>
+          <button type="submit" class="flex w-full justify-center bg-zone-green px-3 py-2 text-sm font-bold leading-6 text-black shadow-sm hover:bg-zone-green-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 uppercase tracking-widest transition-colors">
+            Zarejestruj się
+          </button>
+        </div>
+      </form>
+
+      <p class="mt-6 text-center text-sm text-gray-500 font-mono">
+        Posiadasz już konto?
+        <a routerLink="/login" class="font-semibold leading-6 text-zone-green-dark hover:text-zone-green hover:underline uppercase">Zaloguj się</a>
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<nav class="bg-zone-dark border-b-4 border-zone-green shadow-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      
+      <div class="flex items-center">
+        <span class="text-2xl font-mono font-bold tracking-widest text-zone-green uppercase">
+          Zone<span class="text-white">Log</span>
+          <span class="ml-2 text-xs bg-zone-alert text-black px-1 py-0.5 rounded-sm">ver. 1.0</span>
+        </span>
+      </div>
+
+      <div class="flex items-center space-x-1">
+        <a routerLink="/" class="px-4 py-2 text-sm font-mono text-gray-300 hover:text-white hover:bg-gray-700 transition uppercase">Baza</a>
+        
+        <ng-container *ngIf="!authService.isLoggedIn()">
+          <a routerLink="/login" class="px-4 py-2 text-sm font-mono text-gray-300 hover:text-white hover:bg-gray-700 transition uppercase">Logowanie</a>
+          <a routerLink="/register" class="ml-2 px-4 py-2 text-sm font-mono bg-zone-green text-black hover:bg-zone-green-dark hover:text-white transition uppercase font-bold">Dołącz</a>
+        </ng-container>
+
+        <ng-container *ngIf="authService.isLoggedIn()">
+          <span class="hidden md:block text-gray-400 text-xs mr-4 font-mono border-r border-gray-600 pr-4">
+            STATUS: AKTYWNY
+          </span>
+          <button (click)="logout()" class="px-4 py-2 text-sm font-mono bg-red-800 text-gray-200 hover:bg-red-700 transition uppercase border border-red-900">
+            Wyloguj
+          </button>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="bg-zone-dark text-gray-500 py-6 text-center text-xs font-mono border-t border-gray-700 mt-auto">
+  ZONE_LOG SYSTEM // URBEX GROUP // 2025
+</footer>
