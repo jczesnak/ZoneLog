@@ -1,7 +1,9 @@
+<app-spinner></app-spinner>
+
 <nav class="bg-zone-dark border-b-4 border-zone-green shadow-md">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between h-16">
-      
+
       <div class="flex items-center">
         <span class="text-2xl font-mono font-bold tracking-widest text-zone-green uppercase">
           Zone<span class="text-white">Log</span>
@@ -11,7 +13,7 @@
 
       <div class="flex items-center space-x-1">
         <a routerLink="/" class="px-4 py-2 text-sm font-mono text-gray-300 hover:text-white hover:bg-gray-700 transition uppercase">Baza</a>
-        
+
         <ng-container *ngIf="!authService.isLoggedIn()">
           <a routerLink="/login" class="px-4 py-2 text-sm font-mono text-gray-300 hover:text-white hover:bg-gray-700 transition uppercase">Logowanie</a>
         </ng-container>
