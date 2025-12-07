@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms'; // Potrzebne do formularzy
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, CommonModule], // Importujemy moduły
+  imports: [FormsModule, CommonModule, RouterLink], // Importujemy moduły
   templateUrl: './login.html',
   styleUrl: './login.css' // lub .css zależnie co masz
 })
