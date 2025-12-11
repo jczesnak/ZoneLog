@@ -40,4 +40,14 @@ export class AuthService {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
   }
+
+
+  isAdmin(): boolean {
+  const userString = localStorage.getItem('user');
+  if (userString) {
+    const user = JSON.parse(userString);
+    return user.role === 'admin';
+  }
+  return false;
+}
 }

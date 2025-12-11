@@ -19,6 +19,13 @@
         </ng-container>
 
         <ng-container *ngIf="authService.isLoggedIn()">
+          
+          <ng-container *ngIf="authService.isAdmin()">
+            <a routerLink="/admin/users" class="hidden md:inline-block px-3 py-1 mr-3 text-xs font-mono font-bold border border-zone-alert text-zone-alert hover:bg-zone-alert hover:text-black transition uppercase tracking-wider">
+              PANEL ADMINA
+            </a>
+          </ng-container>
+
           <span class="hidden md:block text-gray-400 text-xs mr-4 font-mono border-r border-gray-600 pr-4">
             STATUS: AKTYWNY
           </span>
@@ -26,6 +33,8 @@
             Wyloguj
           </button>
         </ng-container>
+
+        
       </div>
     </div>
   </div>
