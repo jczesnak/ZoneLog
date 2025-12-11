@@ -12,17 +12,16 @@ class UserController extends Controller
     {
         $query = User::query();
 
-        // 1. WYSZUKIWANIE (Search) - filtrujemy po nazwie lub emailu
+        //Wyszukiwanie
         if ($request->has('search') && $request->search != '') {
             $searchTerm = $request->search;
             $query->where(function($q) use ($searchTerm) {
-                // Używamy 'ilike' dla PostgreSQL (case-insensitive)
                 $q->where('name', 'ilike', "%{$searchTerm}%")
                   ->orWhere('email', 'ilike', "%{$searchTerm}%");
             });
         }
 
-        // 2. SORTOWANIE (Sort)
+        // 2. SORTOWANIE 
         $sortColumn = $request->get('sort_by', 'created_at');
         $sortDirection = $request->get('sort_dir', 'desc');
         
@@ -31,7 +30,7 @@ class UserController extends Controller
             $query->orderBy($sortColumn, $sortDirection);
         }
 
-        // 3. PAGINACJA (Pagination) - 10 wyników na stronę
+        // 3. PAGINACJA (
         $users = $query->paginate(10);
 
         return response()->json($users);
@@ -61,9 +60,9 @@ class UserController extends Controller
         // Walidacja
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            // Ważne: unique:tabela,kolumna,id_do_zignorowania
+            
             'email' => 'required|email|unique:users,email,'.$user->id,
-            'role'  => 'required|in:admin,user', // Tylko te dwie role
+            'role'  => 'required|in:admin,user',
         ]);
 
         $user->update([

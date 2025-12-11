@@ -6,12 +6,12 @@ import { catchError, throwError } from 'rxjs';
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   
-  // SZPIEG 1: Czy interceptor w ogóle startuje?
+  //Sprawdzenie działania JWT w Konsoli
   console.log('🔍 [AuthInterceptor] Startuje dla zapytania:', req.url);
 
   const token = localStorage.getItem('token');
 
-  // SZPIEG 2: Czy znalazł token?
+
   console.log('🔑 [AuthInterceptor] Token w LocalStorage:', token ? 'JEST (ok)' : 'BRAK (błąd!)');
 
   let authReq = req;
@@ -22,7 +22,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         Authorization: `Bearer ${token}`
       }
     });
-    // SZPIEG 3: Czy dokleił nagłówek?
     console.log('✅ [AuthInterceptor] Nagłówek Authorization dodany!');
   }
 
