@@ -1,0 +1,35 @@
+<div class="flex min-h-[calc(100vh-64px)]"> 
+  <aside class="w-64 bg-zone-dark text-gray-300 flex-shrink-0 border-r-4 border-zone-green hidden md:block">
+    
+    <div class="p-4 border-b border-gray-700 bg-gray-900">
+      <h3 class="text-zone-green font-mono font-bold uppercase tracking-widest text-sm">
+        Panel Sterowania
+      </h3>
+      <p class="text-xs text-gray-500 font-mono mt-1">// ADMIN ACCESS</p>
+    </div>
+
+    <nav class="p-2 space-y-1 font-mono text-sm">
+      
+      <a routerLink="/admin/users" routerLinkActive="bg-zone-green text-black font-bold" 
+         class="block px-4 py-3 hover:bg-gray-800 hover:text-white transition uppercase border-l-4 border-transparent hover:border-zone-green">
+         👥 Użytkownicy
+      </a>
+
+      <a routerLink="/admin/locations" routerLinkActive="bg-zone-green text-black font-bold" 
+         class="block px-4 py-3 hover:bg-gray-800 hover:text-white transition uppercase border-l-4 border-transparent hover:border-zone-green opacity-50 cursor-not-allowed" title="Moduł niedostępny">
+         📍 Lokalizacje <span class="text-[10px] ml-1">[WKRÓTCE]</span>
+      </a>
+
+      <a routerLink="/admin/equipment" routerLinkActive="bg-zone-green text-black font-bold" 
+         class="block px-4 py-3 hover:bg-gray-800 hover:text-white transition uppercase border-l-4 border-transparent hover:border-zone-green opacity-50 cursor-not-allowed" title="Moduł niedostępny">
+         ☢️ Magazyn <span class="text-[10px] ml-1">[WKRÓTCE]</span>
+      </a>
+
+    </nav>
+  </aside>
+
+  <main class="flex-1 bg-gray-100 p-6 overflow-x-hidden">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

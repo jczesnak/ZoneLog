@@ -7,7 +7,7 @@ import { tap } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://127.0.0.1:8000/api'; // Adres Twojego backendu
+  private apiUrl = 'http://127.0.0.1:8000/api'; // Adres backendu
 
   constructor(private http: HttpClient) { }
 
@@ -18,14 +18,12 @@ export class AuthService {
         // Jeśli logowanie się uda, zapisz token w przeglądarce
         if (response.authorisation && response.authorisation.token) {
           localStorage.setItem('token', response.authorisation.token);
-          // Opcjonalnie: zapisz dane usera
           localStorage.setItem('user', JSON.stringify(response.user));
         }
       })
     );
   }
 
-  // Funkcja rejestracji (przyda się później)
   register(data: any): Observable<any> {
     return this.http.post(`${this.apiUrl}/register`, data);
   }
@@ -40,4 +38,14 @@ export class AuthService {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
   }
+
+
+  isAdmin(): boolean {
+  const userString = localStorage.getItem('user');
+  if (userString) {
+    const user = JSON.parse(userString);
+    return user.role === 'admin';
+  }
+  return false;
+}
 }

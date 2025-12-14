@@ -49,7 +49,7 @@ class AuthController extends Controller
 
         $credentials = $request->only('email', 'password');
 
-        // ZMIANA: Tutaj też wskazujemy guard('api')
+       
         $token = Auth::guard('api')->attempt($credentials);
 
         if (!$token) {
