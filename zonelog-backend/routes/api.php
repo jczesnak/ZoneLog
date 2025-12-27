@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\LocationController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -11,11 +12,18 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:api')->group(function () {
     
     Route::post('/logout', [AuthController::class, 'logout']);
-
+    Route::get('/my-locations', [LocationController::class, 'myLocations']);
+    Route::get('/locations/{id}', [LocationController::class, 'show']);
+    Route::post('/locations', [LocationController::class, 'store']);
+    Route::post('/locations/{id}', [LocationController::class, 'update']); 
+    Route::delete('/locations/{id}', [LocationController::class, 'destroy']);
+    
     Route::middleware('is_admin')->group(function () {
         Route::get('/users', [UserController::class, 'index']);      
         Route::delete('/users/{id}', [UserController::class, 'destroy']);
         Route::put('/users/{id}', [UserController::class, 'update']);
+
+    
     });
 
 });

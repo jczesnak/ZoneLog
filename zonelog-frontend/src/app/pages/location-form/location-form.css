@@ -1,0 +1,24 @@
+/* Definicja kolorów z Twojego panelu */
+:host {
+  --zone-green: #0da100; 
+  --zone-dark: #111;
+}
+
+.bg-zone-green { background-color: var(--zone-green); }
+.border-zone-green { border-color: var(--zone-green); }
+.text-zone-green { color: var(--zone-green); }
+.focus\:ring-zone-green:focus { --tw-ring-color: var(--zone-green); }
+
+
+input[type="file"]::file-selector-button {
+  background-color: #eee;
+  border: 1px solid #999;
+  padding: 5px 10px;
+  margin-right: 10px;
+  font-family: monospace;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover {
+  background-color: #ddd;
+}
