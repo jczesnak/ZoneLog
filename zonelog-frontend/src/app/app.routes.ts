@@ -6,12 +6,33 @@ import { AdminUsersComponent } from './pages/admin-users/admin-users';
 
 import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout';
 import { authGuard } from './services/auth-guard';
+import { MyLocationsComponent } from './pages/my-locations/my-locations';
+import { LocationFormComponent } from './pages/location-form/location-form';
+
+
+
+
 
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'login', component: Login },
   { path: 'register', component: Register },
   
+  {path: 'my-locations', 
+    component: MyLocationsComponent, 
+    canActivate: [authGuard] 
+  },
+  { 
+    path: 'my-locations/add', 
+    component: LocationFormComponent, 
+    canActivate: [authGuard] 
+  },
+  { 
+    path: 'my-locations/edit/:id', 
+    component: LocationFormComponent, 
+    canActivate: [authGuard] 
+  },
+
   { 
     path: 'admin', 
     component: AdminLayoutComponent,
@@ -19,7 +40,8 @@ export const routes: Routes = [
     children: [                      
       { path: 'users', component: AdminUsersComponent }, //users
       //Wzór dodawania kolejnych operacji w panelu admina
-      // { path: 'locations', component: AdminLocationsComponent },
+     
+    
       // { path: 'equipment', component: AdminEquipmentComponent },
       
       // Domyślne przekierowanie po wejściu na samo admin
