@@ -58,7 +58,7 @@ class LocationController extends Controller
 
         
         $location = Location::create([
-            'user_id'     => $request->user()->id, // Pewne ID z tokena
+            'user_id'     => $request->user()->id, 
             'name'        => $validated['name'],
             'description' => $validated['description'],
             'latitude'    => $request->latitude,
@@ -141,5 +141,25 @@ class LocationController extends Controller
         $location->delete();
 
         return response()->json(['status' => 'success', 'message' => 'Usunięto lokalizację.']);
+    }
+
+
+    public function changeStatus(Request $request, $id)
+    {
+        $request->validate([
+            'status' => 'required|in:new,approved,rejected' 
+        ]);
+
+        $location = Location::findOrFail($id);
+        
+        
+        if ($request->user()->role !== 'admin') {
+            return response()->json(['message' => 'Brak uprawnień.'], 403);
+        }
+
+        $location->status = $request->status;
+        $location->save();
+
+        return response()->json(['message' => 'Status zmieniony.', 'status' => $location->status]);
     }
 }

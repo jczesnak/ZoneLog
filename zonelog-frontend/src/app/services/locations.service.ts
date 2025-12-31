@@ -46,4 +46,13 @@ export class LocationsService {
   deleteLocation(id: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/locations/${id}`);
   }
+
+  updateStatus(id: number, status: string): Observable<any> {
+    return this.http.patch(`${this.apiUrl}/locations/${id}/status`, { status });
+  }
+
+  
+  getAllLocations(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/locations`); 
+  }
 }
