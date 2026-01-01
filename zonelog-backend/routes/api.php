@@ -11,6 +11,7 @@ Route::post('/login', [AuthController::class, 'login']);
 //dla zalogowanych (Auth)
 Route::middleware('auth:api')->group(function () {
     
+    Route::get('/locations', [LocationController::class, 'index']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/my-locations', [LocationController::class, 'myLocations']);
     Route::get('/locations/{id}', [LocationController::class, 'show']);
@@ -22,6 +23,7 @@ Route::middleware('auth:api')->group(function () {
         Route::get('/users', [UserController::class, 'index']);      
         Route::delete('/users/{id}', [UserController::class, 'destroy']);
         Route::put('/users/{id}', [UserController::class, 'update']);
+        Route::patch('/locations/{id}/status', [LocationController::class, 'changeStatus']);
 
     
     });

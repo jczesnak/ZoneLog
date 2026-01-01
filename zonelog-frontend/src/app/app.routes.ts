@@ -9,6 +9,8 @@ import { authGuard } from './services/auth-guard';
 import { MyLocationsComponent } from './pages/my-locations/my-locations';
 import { LocationFormComponent } from './pages/location-form/location-form';
 
+import { AdminLocationsComponent } from './pages/admin-locations/admin-locations';
+
 
 
 
@@ -40,7 +42,7 @@ export const routes: Routes = [
     children: [                      
       { path: 'users', component: AdminUsersComponent }, //users
       //Wzór dodawania kolejnych operacji w panelu admina
-     
+     { path: 'locations', component: AdminLocationsComponent }, //lokalizacej
     
       // { path: 'equipment', component: AdminEquipmentComponent },
       
