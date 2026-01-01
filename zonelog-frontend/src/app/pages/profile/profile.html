@@ -1,0 +1,110 @@
+<div class="min-h-[calc(100vh-64px)] bg-gray-100 p-6 md:p-10">
+  
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+
+    <div class="md:col-span-1">
+      <div class="bg-white shadow-lg border-t-4 border-zone-green p-6 text-center sticky top-24">
+        
+        <div class="relative inline-block mb-6 group">
+          <div class="w-40 h-40 mx-auto bg-gray-200 border-4 border-gray-300 shadow-inner overflow-hidden rounded-sm">
+            <img *ngIf="previewUrl" [src]="previewUrl" class="w-full h-full object-cover">
+            <div *ngIf="!previewUrl" class="w-full h-full flex items-center justify-center bg-zone-dark text-gray-500 font-mono flex-col">
+              <span class="text-4xl mb-2">☢️</span>
+              <span class="text-xs uppercase">Brak zdjęcia</span>
+            </div>
+          </div>
+          
+          <label class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+            <span class="bg-zone-green text-black px-3 py-1 text-xs font-bold uppercase border border-black">
+              Zmień Awatar
+            </span>
+            <input type="file" (change)="onFileSelected($event)" accept="image/*" class="hidden">
+          </label>
+        </div>
+
+        <h2 class="text-2xl font-bold font-mono uppercase text-zone-dark break-words">
+          {{ user.name }}
+        </h2>
+        
+        <div class="mt-3">
+          <span [ngClass]="user.role === 'admin' ? 'bg-zone-alert text-black border-zone-alert' : 'bg-gray-200 text-gray-700 border-gray-300'"
+                class="px-4 py-1 text-sm font-mono font-bold uppercase border-2 tracking-wider">
+            {{ user.role === 'admin' ? 'ADMINISTRATOR' : 'EKSPLORATOR' }}
+          </span>
+        </div>
+
+        <p class="mt-6 text-xs text-gray-500 font-mono border-t pt-4">
+          W ZONIE OD: <br>
+          <span class="font-bold text-gray-700">
+            {{ user.created_at | date:'dd.MM.yyyy, HH:mm' }}
+          </span>
+        </p>
+
+      </div>
+    </div>
+
+
+    <div class="md:col-span-2 space-y-8">
+
+      <div class="bg-white shadow-lg border-t-4 border-zone-dark p-6 md:p-8">
+        <h3 class="text-xl font-bold text-zone-dark mb-6 font-mono uppercase tracking-wider border-b-2 border-gray-200 pb-3 flex items-center">
+          <span class="text-zone-green mr-2">///</span> Dane Personalne
+        </h3>
+
+        <form (ngSubmit)="onSubmit()" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <div>
+              <label class="block mb-2 font-bold text-sm font-mono text-gray-700 uppercase">
+                Kryptonim / Nazwa
+              </label>
+              <input [(ngModel)]="user.name" name="name" type="text" required 
+                     class="w-full bg-gray-50 border-2 border-gray-300 p-3 focus:border-zone-green focus:bg-white outline-none font-mono font-bold text-zone-dark transition-colors">
+            </div>
+
+            <div>
+              <label class="block mb-2 font-bold text-sm font-mono text-gray-700 uppercase">
+                Kanał Komunikacji (Email)
+              </label>
+              <input [(ngModel)]="user.email" name="email" type="email" required 
+                     class="w-full bg-gray-50 border-2 border-gray-300 p-3 focus:border-zone-green focus:bg-white outline-none font-mono transition-colors">
+            </div>
+          </div>
+
+          <div *ngIf="selectedFile" class="bg-green-100 text-green-800 p-3 text-sm font-mono border-l-4 border-green-500 flex items-center animate-pulse">
+            <span class="mr-2">⚠️</span> Wybrano nowy plik awatara. Zapisz zmiany, aby go przesłać.
+          </div>
+
+          <div class="flex justify-end pt-4 border-t border-gray-100 mt-6">
+            <button type="submit" class="bg-zone-green text-black px-8 py-4 font-bold uppercase hover:bg-green-500 transition shadow-md border-b-4 border-green-700 active:border-0 active:translate-y-1 relative group overflow-hidden">
+              <span class="relative z-10">Edytuj dane profilu</span>
+              <div class="absolute inset-0 h-full w-full bg-white/30 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"></div>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white shadow-lg border-t-4 border-gray-400 p-6 md:p-8 opacity-75 grayscale relative overflow-hidden">
+         <div class="absolute top-0 right-0 -mr-2 -mt-2 w-24 h-24 bg-gray-800 text-gray-300 flex items-center justify-center transform rotate-45 translate-x-1/2 -translate-y-1/2 font-mono text-xs border-2 border-gray-600">
+          WKRÓTCE
+        </div>
+        
+        <h3 class="text-xl font-bold text-gray-700 mb-6 font-mono uppercase tracking-wider border-b-2 border-gray-200 pb-3 flex items-center cursor-not-allowed">
+          <span class="text-gray-400 mr-2">///</span> Strefa Bezpieczeństwa
+        </h3>
+        
+        <div class="space-y-4 font-mono text-sm text-gray-500">
+          <div class="p-4 bg-gray-100 border-l-4 border-gray-300 flex justify-between items-center">
+            <span>Zmiana hasła</span>
+            <button disabled class="px-4 py-2 border border-gray-400 text-gray-400 cursor-not-allowed uppercase text-xs">Zmień</button>
+          </div>
+          <div class="p-4 bg-gray-100 border-l-4 border-gray-300 flex justify-between items-center">
+            <span>Uwierzytelnianie dwuskładnikowe (2FA)</span>
+             <span class="text-red-800 font-bold uppercase text-xs px-2 py-1 bg-red-100 border border-red-200">Nieaktywne</span>
+          </div>
+        </div>
+         <p class="text-center mt-4 text-xs font-mono uppercase text-gray-400">[Moduł w trakcie implementacji]</p>
+      </div>
+
+    </div> </div>
+</div>
