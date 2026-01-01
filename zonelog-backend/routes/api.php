@@ -18,6 +18,7 @@ Route::middleware('auth:api')->group(function () {
     Route::post('/locations', [LocationController::class, 'store']);
     Route::post('/locations/{id}', [LocationController::class, 'update']); 
     Route::delete('/locations/{id}', [LocationController::class, 'destroy']);
+    Route::post('/profile', [AuthController::class, 'updateProfile']);
     
     Route::middleware('is_admin')->group(function () {
         Route::get('/users', [UserController::class, 'index']);      

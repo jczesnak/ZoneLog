@@ -10,6 +10,7 @@ import { MyLocationsComponent } from './pages/my-locations/my-locations';
 import { LocationFormComponent } from './pages/location-form/location-form';
 
 import { AdminLocationsComponent } from './pages/admin-locations/admin-locations';
+import { ProfileComponent } from './pages/profile/profile';
 
 
 
@@ -18,6 +19,7 @@ import { AdminLocationsComponent } from './pages/admin-locations/admin-locations
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'login', component: Login },
+  { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
   { path: 'register', component: Register },
   
   {path: 'my-locations', 

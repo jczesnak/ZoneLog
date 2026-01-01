@@ -39,6 +39,25 @@ export class AuthService {
     localStorage.removeItem('user');
   }
 
+  updateProfile(formData: FormData): Observable<any> {
+    return this.http.post(`${this.apiUrl}/profile`, formData);
+  }
+
+  getUser(): any {
+    const userStr = localStorage.getItem('user');
+    if (!userStr) return null;
+
+    const user = JSON.parse(userStr);
+
+    // Jeśli user ma awatar, naprawiamy ścieżkę (jeśli to tylko 'avatars/...')
+    if (user.avatar_path && !user.avatar_path.startsWith('http')) {
+      user.avatar_url = `http://127.0.0.1:8000/storage/${user.avatar_path}`;
+    } else {
+      user.avatar_url = user.avatar_path; // Jeśli null lub już pełny link
+    }
+
+    return user;
+  }
 
   isAdmin(): boolean {
   const userString = localStorage.getItem('user');
