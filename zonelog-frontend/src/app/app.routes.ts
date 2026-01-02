@@ -11,6 +11,8 @@ import { LocationFormComponent } from './pages/location-form/location-form';
 
 import { AdminLocationsComponent } from './pages/admin-locations/admin-locations';
 import { ProfileComponent } from './pages/profile/profile';
+import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password';
+import { ResetPasswordComponent } from './pages/reset-password/reset-password';
 
 
 
@@ -21,7 +23,8 @@ export const routes: Routes = [
   { path: 'login', component: Login },
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
   { path: 'register', component: Register },
-  
+  { path: 'forgot-password', component: ForgotPasswordComponent },
+  { path: 'reset-password', component: ResetPasswordComponent },
   {path: 'my-locations', 
     component: MyLocationsComponent, 
     canActivate: [authGuard] 

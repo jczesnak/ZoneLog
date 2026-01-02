@@ -43,6 +43,15 @@ export class AuthService {
     return this.http.post(`${this.apiUrl}/profile`, formData);
   }
 
+  forgotPassword(email: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/forgot-password`, { email });
+  }
+
+  // 2. Ustaw nowe hasło (podaj token, email i nowe hasło)
+  resetPassword(data: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/reset-password`, data);
+  }
+
   getUser(): any {
     const userStr = localStorage.getItem('user');
     if (!userStr) return null;

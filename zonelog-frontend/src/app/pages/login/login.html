@@ -30,6 +30,12 @@
           </div>
         </div>
 
+        <div class="mt-4 text-center">
+          <a routerLink="/forgot-password" class="text-xs text-gray-500 hover:text-zone-green font-mono transition">
+          [ ZAPOMNIAŁEM HASŁA ]
+          </a>
+        </div>
+
         <div *ngIf="errorMessage" class="bg-red-100 border-l-4 border-red-500 text-red-700 p-2 text-sm font-mono" role="alert">
           <p class="font-bold">Błąd:</p>
           <p>{{ errorMessage }}</p>
