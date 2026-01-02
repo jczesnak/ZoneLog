@@ -1,0 +1,140 @@
+<div class="space-y-6">
+  
+  <div class="bg-white p-6 border-l-8 border-zone-green shadow-sm space-y-4">
+    <h1 class="text-3xl font-bold uppercase tracking-tight text-gray-800">
+      Katalog Strefy
+    </h1>
+    <p class="text-gray-600 font-mono text-sm">
+      Publiczny rejestr zweryfikowanych punktów obserwacyjnych.
+    </p>
+
+    <div class="flex flex-col md:flex-row gap-4 mt-4 pt-4 border-t border-gray-200">
+      <div class="flex-1">
+        <input type="text" [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" placeholder="Szukaj po nazwie lub opisie..." 
+               class="w-full p-2 border border-gray-300 font-mono focus:border-zone-green focus:ring-1 focus:ring-zone-green outline-none uppercase text-sm">
+      </div>
+      <button (click)="onSearch()" class="bg-zone-dark text-white px-6 py-2 uppercase font-bold text-sm hover:bg-gray-800 transition">
+        Szukaj 🔍
+      </button>
+      <select (change)="onSortChange($event)" class="p-2 border border-gray-300 bg-white font-mono text-sm uppercase outline-none cursor-pointer">
+        <option value="newest">Najnowsze</option>
+        <option value="oldest">Najstarsze</option>
+        <option value="alpha_asc">Nazwa (A-Z)</option>
+        <option value="alpha_desc">Nazwa (Z-A)</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="text-center py-10 font-mono text-gray-500 animate-pulse">
+    WCZYTYWANIE DANYCH SATELITARNYCH...
+  </div>
+
+  <div *ngIf="!isLoading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+    <div *ngFor="let loc of locations" 
+         (click)="openDetails(loc)"
+         class="bg-white border border-gray-300 shadow-sm hover:shadow-xl hover:border-zone-green transition group flex flex-col h-full cursor-pointer transform hover:-translate-y-1">
+      
+      <div class="h-48 overflow-hidden bg-gray-100 border-b border-gray-200 relative">
+        <img *ngIf="loc.image_path" [src]="'http://127.0.0.1:8000/storage/' + loc.image_path" 
+             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <div *ngIf="!loc.image_path" class="w-full h-full flex items-center justify-center text-gray-400 font-mono text-xs">
+          BRAK OBRAZU
+        </div>
+        <div class="absolute top-2 right-2 bg-zone-green text-black text-[10px] font-bold px-2 py-1 uppercase shadow">
+          KLIKNIJ ABY ZOBACZYĆ
+        </div>
+      </div>
+
+      <div class="p-4 flex-1 flex flex-col">
+        <h3 class="font-bold text-lg text-gray-800 uppercase mb-1">{{ loc.name }}</h3>
+        <p class="text-xs text-gray-500 font-mono mb-3">
+          Odkrywca: <span class="text-zone-dark font-bold">{{ loc.user?.name || 'Nieznany' }}</span>
+        </p>
+        <p class="text-sm text-gray-600 line-clamp-3 mb-4 flex-1">
+          {{ loc.description }}
+        </p>
+        <div class="text-xs text-gray-400 font-mono border-t pt-2 flex justify-between">
+          <span>LAT: {{ loc.latitude | number:'1.2-4' }}</span>
+          <span>LNG: {{ loc.longitude | number:'1.2-4' }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div *ngIf="!isLoading && locations.length === 0" class="p-10 text-center bg-gray-100 border border-gray-300 text-gray-500 font-mono">
+    BRAK DANYCH SPEŁNIAJĄCYCH KRYTERIA.
+  </div>
+
+  <div *ngIf="lastPage > 1" class="flex justify-center gap-2 pt-4 pb-8">
+    <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1" class="px-4 py-2 bg-white border border-gray-300 hover:bg-gray-100 disabled:opacity-50 font-bold uppercase text-xs">&laquo; Poprzednia</button>
+    <span class="px-4 py-2 bg-gray-800 text-white font-mono text-xs font-bold flex items-center">STRONA {{ currentPage }} / {{ lastPage }}</span>
+    <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === lastPage" class="px-4 py-2 bg-white border border-gray-300 hover:bg-gray-100 disabled:opacity-50 font-bold uppercase text-xs">Następna &raquo;</button>
+  </div>
+
+</div>
+
+<div *ngIf="selectedLocation" 
+     class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
+     (click)="closeDetails()">
+
+  <div class="bg-white max-w-4xl w-full border-4 border-zone-dark shadow-2xl overflow-hidden relative"
+       (click)="$event.stopPropagation()">
+    
+    <button (click)="closeDetails()" class="absolute top-0 right-0 bg-zone-alert text-white px-4 py-2 font-bold hover:bg-red-700 z-10 transition">
+      ZAMKNIJ X
+    </button>
+
+    <div class="flex flex-col md:flex-row">
+      
+      <div class="md:w-3/5 bg-black flex items-center justify-center min-h-[300px]">
+        <img *ngIf="selectedLocation.image_path" 
+             [src]="'http://127.0.0.1:8000/storage/' + selectedLocation.image_path" 
+             class="w-full h-full object-contain max-h-[80vh]">
+        <div *ngIf="!selectedLocation.image_path" class="text-gray-500 font-mono">
+          [BRAK DOKUMENTACJI FOTOGRAFICZNEJ]
+        </div>
+      </div>
+
+      <div class="md:w-2/5 p-8 flex flex-col bg-gray-50">
+        
+        <div class="mb-6 border-b-2 border-zone-green pb-4">
+          <span class="text-xs font-mono text-gray-400 block mb-1">IDENTYFIKATOR OBIEKTU: #{{ selectedLocation.id }}</span>
+          <h2 class="text-3xl font-bold uppercase text-gray-900 leading-tight">
+            {{ selectedLocation.name }}
+          </h2>
+        </div>
+
+        <div class="space-y-4 flex-1 font-mono text-sm overflow-y-auto max-h-[40vh] pr-2">
+          
+          <div>
+            <span class="block text-xs text-gray-500 font-bold uppercase">Opis Taktyczny:</span>
+            <p class="text-gray-700 leading-relaxed mt-1 whitespace-pre-line">
+              {{ selectedLocation.description }}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mt-4">
+            <div class="bg-white p-3 border border-gray-300">
+              <span class="block text-[10px] text-gray-400 uppercase">Latitude</span>
+              <span class="text-lg font-bold text-zone-dark">{{ selectedLocation.latitude }}</span>
+            </div>
+            <div class="bg-white p-3 border border-gray-300">
+              <span class="block text-[10px] text-gray-400 uppercase">Longitude</span>
+              <span class="text-lg font-bold text-zone-dark">{{ selectedLocation.longitude }}</span>
+            </div>
+          </div>
+
+          <div class="bg-zone-green/10 p-3 border-l-4 border-zone-green mt-4">
+             <span class="block text-[10px] text-gray-500 uppercase">Zgłoszono przez:</span>
+             <span class="font-bold text-gray-800">{{ selectedLocation.user?.name || 'Anonim' }}</span>
+             <span class="block text-[10px] text-gray-400 mt-1">Data: {{ selectedLocation.created_at | date:'medium' }}</span>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

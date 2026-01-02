@@ -162,4 +162,40 @@ class LocationController extends Controller
 
         return response()->json(['message' => 'Status zmieniony.', 'status' => $location->status]);
     }
+
+    public function publicIndex(Request $request)
+    {
+        
+        $query = Location::with('user')->where('status', 'approved');
+
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('name', 'ilike', "%{$search}%") // ilike to case-insensitive w PostgreSQL
+                  ->orWhere('description', 'ilike', "%{$search}%");
+            });
+        }
+
+        $sort = $request->get('sort', 'newest'); // Domyślnie 'newest'
+        switch ($sort) {
+            case 'oldest':
+                $query->orderBy('created_at', 'asc');
+                break;
+            case 'alpha_asc':
+                $query->orderBy('name', 'asc');
+                break;
+            case 'alpha_desc':
+                $query->orderBy('name', 'desc');
+                break;
+            case 'newest':
+            default:
+                $query->orderBy('created_at', 'desc');
+                break;
+        }
+
+       
+        $locations = $query->paginate(9);
+
+        return response()->json($locations);
+    }
 }

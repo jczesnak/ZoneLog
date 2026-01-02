@@ -11,6 +11,8 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink']);
 Route::post('/reset-password', [PasswordResetController::class, 'resetPassword']);
 
+Route::get('/public/locations', [LocationController::class, 'publicIndex']);
+
 //dla zalogowanych (Auth)
 Route::middleware('auth:api')->group(function () {
     

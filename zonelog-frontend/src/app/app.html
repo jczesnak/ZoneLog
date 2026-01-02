@@ -18,6 +18,15 @@
           <a routerLink="/login" class="px-4 py-2 text-sm font-mono text-gray-300 hover:text-white hover:bg-gray-700 transition uppercase">Logowanie</a>
         </ng-container>
 
+        <ng-container *ngIf="authService.isLoggedIn()">
+          <ng-container *ngIf="!authService.isAdmin()">
+          
+          <a routerLink="/my-locations" class="px-4 py-2 text-sm font-mono text-gray-300 hover:text-white hover:bg-gray-700 transition uppercase flex items-center gap-2">
+           <span class="hidden md:inline">Moje Lokacje</span>
+          </a>
+          </ng-container>
+        </ng-container>
+
        <ng-container *ngIf="authService.isLoggedIn()">
           
           <ng-container *ngIf="authService.isAdmin()">

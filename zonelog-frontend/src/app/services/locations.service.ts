@@ -55,4 +55,15 @@ export class LocationsService {
   getAllLocations(): Observable<any> {
     return this.http.get(`${this.apiUrl}/locations`); 
   }
+
+  getPublicLocations(page: number = 1, search: string = '', sort: string = 'newest'): Observable<any> {
+   
+    let url = `${this.apiUrl}/public/locations?page=${page}&sort=${sort}`;
+    
+    if (search) {
+      url += `&search=${search}`;
+    }
+
+    return this.http.get(url);
+  }
 }

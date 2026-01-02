@@ -14,7 +14,7 @@ import { ProfileComponent } from './pages/profile/profile';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password';
 import { ResetPasswordComponent } from './pages/reset-password/reset-password';
 
-
+import { CatalogComponent } from './pages/catalog/catalog';
 
 
 
@@ -39,7 +39,7 @@ export const routes: Routes = [
     component: LocationFormComponent, 
     canActivate: [authGuard] 
   },
-
+  { path: 'catalog', component: CatalogComponent },
   { 
     path: 'admin', 
     component: AdminLayoutComponent,
