@@ -7,22 +7,24 @@
       Witaj w systemie ZoneLog. Zarządzaj lokalizacjami i ekwipunkiem grupy.
     </p>
   </div>
-    <a routerLink="/my-locations" 
-       class="bg-zone-dark text-white px-6 py-3 text-sm hover:bg-black uppercase font-bold transition border-b-4 border-zone-green hover:border-zone-green-dark shadow-md no-underline flex items-center gap-2 cursor-pointer whitespace-nowrap">
-       <span>📂</span> MOJE LOKACJE
-    </a>
+    
     </div>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
     
-    <div class="bg-white p-6 border border-gray-300 hover:border-zone-green transition group cursor-pointer shadow-sm">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-bold text-xl text-gray-800 group-hover:text-zone-green-dark uppercase">Lokalizacje</h3>
-        <span class="text-zone-green text-2xl">📍</span>
-      </div>
-      <p class="text-sm text-gray-500 font-mono">
-        Baza danych odkrytych obiektów. Statusy weryfikacji i koordynaty.
-      </p>
-    </div>
+    <a routerLink="/catalog" 
+   class="block bg-white p-6 border border-gray-300 hover:border-zone-green transition group cursor-pointer shadow-sm no-underline">
+  
+  <div class="flex items-center justify-between mb-4">
+    <h3 class="font-bold text-xl text-gray-800 group-hover:text-zone-green-dark uppercase">
+      Lokalizacje
+    </h3>
+    <span class="text-zone-green text-2xl">📍</span>
+  </div>
+  
+  <p class="text-sm text-gray-500 font-mono">
+    Baza danych odkrytych obiektów. Statusy weryfikacji i koordynaty.
+  </p>
+</a>
 
     <div class="bg-white p-6 border border-gray-300 hover:border-zone-alert transition group cursor-pointer shadow-sm">
       <div class="flex items-center justify-between mb-4">
