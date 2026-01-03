@@ -13,27 +13,31 @@ Route::post('/reset-password', [PasswordResetController::class, 'resetPassword']
 
 Route::get('/public/locations', [LocationController::class, 'publicIndex']);
 
-//dla zalogowanych (Auth)
+// Trasy chronione (Dla zalogowanych)
 Route::middleware('auth:api')->group(function () {
-    
-    Route::get('/locations', [LocationController::class, 'index']);
+
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/profile', [AuthController::class, 'updateProfile']);
+
+    // --- OBSŁUGA 2FA ---
+    Route::post('/2fa/generate', [AuthController::class, 'generate2FA']); // Krok 1: Pobierz obrazek
+    Route::post('/2fa/enable', [AuthController::class, 'enable2FA']);     // Krok 2: Potwierdź kodem
+    Route::post('/2fa/disable', [AuthController::class, 'disable2FA']);   // Wyłącz (z hasłem)
+    // -------------------
+
+    // Lokacje
+    Route::get('/locations', [LocationController::class, 'index']);
     Route::get('/my-locations', [LocationController::class, 'myLocations']);
     Route::get('/locations/{id}', [LocationController::class, 'show']);
     Route::post('/locations', [LocationController::class, 'store']);
-    Route::post('/locations/{id}', [LocationController::class, 'update']); 
+    Route::post('/locations/{id}', [LocationController::class, 'update']);
     Route::delete('/locations/{id}', [LocationController::class, 'destroy']);
-    Route::post('/profile', [AuthController::class, 'updateProfile']);
-    
 
-    //Dla admina
+    // Dla admina
     Route::middleware('is_admin')->group(function () {
-        Route::get('/users', [UserController::class, 'index']);      
+        Route::get('/users', [UserController::class, 'index']);
         Route::delete('/users/{id}', [UserController::class, 'destroy']);
         Route::put('/users/{id}', [UserController::class, 'update']);
         Route::patch('/locations/{id}/status', [LocationController::class, 'changeStatus']);
-
-    
     });
-
 });
