@@ -16,7 +16,7 @@ import { ResetPasswordComponent } from './pages/reset-password/reset-password';
 
 import { CatalogComponent } from './pages/catalog/catalog';
 
-
+import { LocationDetails } from './pages/location-details/location-details';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -25,7 +25,8 @@ export const routes: Routes = [
   { path: 'register', component: Register },
   { path: 'forgot-password', component: ForgotPasswordComponent },
   { path: 'reset-password', component: ResetPasswordComponent },
-  {path: 'my-locations', 
+  
+  { path: 'my-locations', 
     component: MyLocationsComponent, 
     canActivate: [authGuard] 
   },
@@ -39,19 +40,22 @@ export const routes: Routes = [
     component: LocationFormComponent, 
     canActivate: [authGuard] 
   },
+  
   { path: 'catalog', component: CatalogComponent },
+
+  { 
+    path: 'locations/:id', 
+    component: LocationDetails, 
+    canActivate: [authGuard] 
+  },
+
   { 
     path: 'admin', 
     component: AdminLayoutComponent,
     canActivate: [authGuard],       
     children: [                      
-      { path: 'users', component: AdminUsersComponent }, //users
-      //Wzór dodawania kolejnych operacji w panelu admina
-     { path: 'locations', component: AdminLocationsComponent }, //lokalizacej
-    
-      // { path: 'equipment', component: AdminEquipmentComponent },
-      
-      // Domyślne przekierowanie po wejściu na samo admin
+      { path: 'users', component: AdminUsersComponent }, 
+      { path: 'locations', component: AdminLocationsComponent }, 
       { path: '', redirectTo: 'users', pathMatch: 'full' } 
     ]
   },

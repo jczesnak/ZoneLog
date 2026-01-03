@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\ReservationController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -18,6 +19,9 @@ Route::middleware('auth:api')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/profile', [AuthController::class, 'updateProfile']);
+    
+    // Rezerwacje
+    Route::post('/reservations', [ReservationController::class, 'store']);
 
     // --- OBSŁUGA 2FA ---
     Route::post('/2fa/generate', [AuthController::class, 'generate2FA']); // Krok 1: Pobierz obrazek
@@ -40,4 +44,5 @@ Route::middleware('auth:api')->group(function () {
         Route::put('/users/{id}', [UserController::class, 'update']);
         Route::patch('/locations/{id}/status', [LocationController::class, 'changeStatus']);
     });
+
 });

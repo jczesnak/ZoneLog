@@ -130,7 +130,13 @@
              <span class="block text-[10px] text-gray-500 uppercase">Zgłoszono przez:</span>
              <span class="font-bold text-gray-800">{{ selectedLocation.user?.name || 'Anonim' }}</span>
              <span class="block text-[10px] text-gray-400 mt-1">Data: {{ selectedLocation.created_at | date:'medium' }}</span>
+             
           </div>
+
+          <a [routerLink]="['/locations', selectedLocation.id]"
+            class="block w-full text-center bg-zone-dark text-white py-3 mt-6 font-bold uppercase hover:bg-black transition border-b-4 border-zone-green active:border-0 active:translate-y-1 cursor-pointer">
+            Przejdź do formularza rezerwacji
+          </a>
 
         </div>
 

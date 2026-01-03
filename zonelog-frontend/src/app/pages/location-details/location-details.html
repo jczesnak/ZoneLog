@@ -1,0 +1,82 @@
+<div class="min-h-screen bg-gray-100 p-6 md:p-12" *ngIf="location">
+  <div class="max-w-6xl mx-auto bg-white shadow-xl rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+    
+    <div class="p-8 lg:p-12 bg-white">
+      <h2 class="text-4xl font-bold uppercase text-zone-dark mb-6 break-words tracking-tight">
+        {{ location.name }}
+      </h2>
+      
+      <div class="mb-8 relative group border-4 border-gray-100 shadow-sm rounded-sm overflow-hidden">
+        <img *ngIf="location.image_path" 
+             [src]="'http://127.0.0.1:8000/storage/' + location.image_path" 
+             class="w-full h-80 object-cover transform group-hover:scale-105 transition duration-500">
+        
+        <div *ngIf="!location.image_path" class="w-full h-80 bg-gray-200 flex items-center justify-center">
+             <span class="text-gray-400 font-mono">Brak zdjęcia</span>
+        </div>
+      </div>
+
+      <div class="prose max-w-none font-mono text-gray-600 text-sm leading-relaxed">
+        <h4 class="font-bold text-gray-900 uppercase mb-2">Opis obiektu:</h4>
+        <p>{{ location.description }}</p>
+      </div>
+      
+      <div class="mt-6 flex items-center">
+        <span class="text-xs font-bold uppercase mr-2 text-gray-500">Status:</span>
+        <span class="px-3 py-1 text-xs font-bold uppercase border rounded-full"
+              [ngClass]="location.status === 'free' ? 'bg-green-100 text-green-800 border-green-300' : 'bg-gray-100 text-gray-600 border-gray-300'">
+          {{ location.status }}
+        </span>
+      </div>
+    </div>
+
+    <div class="p-8 lg:p-12 bg-gray-50 border-l border-gray-200 flex flex-col justify-center">
+      
+      <div class="mb-8 border-b border-gray-200 pb-4">
+        <h3 class="text-2xl font-bold uppercase tracking-wider text-zone-dark flex items-center mb-2">
+          <span class="text-zone-green mr-3 text-3xl">///</span> Rezerwacja
+        </h3>
+        <p class="text-xs text-gray-500 font-mono ml-8">Wybierz termin, aby zarezerwować ten obiekt.</p>
+      </div>
+
+      <form (ngSubmit)="submitReservation()" class="space-y-6 font-mono">
+        
+        <div>
+          <label class="block text-xs font-bold uppercase mb-2 text-gray-700">Data rozpoczęcia</label>
+          <input type="date" [(ngModel)]="startDate" name="startDate" 
+                 [min]="minDate" (change)="calculateDuration()" required
+                 class="w-full p-4 border-2 border-gray-300 bg-white focus:border-zone-green focus:ring-0 outline-none transition-colors rounded-sm shadow-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase mb-2 text-gray-700">Data zakończenia</label>
+          <input type="date" [(ngModel)]="endDate" name="endDate" 
+                 [min]="startDate || minDate" (change)="calculateDuration()" required
+                 class="w-full p-4 border-2 border-gray-300 bg-white focus:border-zone-green focus:ring-0 outline-none transition-colors rounded-sm shadow-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase mb-2 text-gray-700">Dodatkowe uwagi (opcjonalne)</label>
+          <textarea [(ngModel)]="notes" name="notes" rows="3"
+                    placeholder="Np. cel wizyty..."
+                    class="w-full p-4 border-2 border-gray-300 bg-white focus:border-zone-green focus:ring-0 outline-none transition-colors resize-none rounded-sm shadow-sm"></textarea>
+        </div>
+
+        <div class="p-4 bg-white border-l-4 border-zone-dark shadow-sm transition-all duration-300" 
+             *ngIf="durationDays > 0">
+          <div class="flex justify-between items-center">
+            <span class="text-xs uppercase font-bold text-gray-500">Całkowity czas:</span>
+            <span class="text-2xl font-bold text-zone-dark">{{ durationDays }} <span class="text-sm font-normal text-gray-400">dni</span></span>
+          </div>
+        </div>
+
+        <button type="submit" [disabled]="durationDays <= 0"
+                class="w-full bg-zone-dark text-white py-4 font-bold uppercase hover:bg-black transition-all shadow-md border-b-4 border-zone-green active:border-0 active:translate-y-1 active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed mt-4">
+          Potwierdź rezerwację
+        </button>
+
+      </form>
+    </div>
+
+  </div>
+</div>
