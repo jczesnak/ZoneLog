@@ -1,28 +1,28 @@
-<div class="flex justify-center items-start pt-10 pb-10 min-h-screen bg-gray-50">
-  
-  <div class="bg-white w-full max-w-lg border-2 border-zone-green shadow-2xl p-6">
-    
-    <h3 class="text-xl font-bold uppercase mb-6 text-gray-800 border-b border-gray-300 pb-2 font-mono">
+<div class="flex justify-center items-start pt-10 pb-10 min-h-screen bg-zone-gray transition-colors duration-300">
+
+  <div class="bg-zone-panel w-full max-w-lg border-2 border-zone-green shadow-2xl p-6 transition-colors duration-300">
+
+    <h3 class="text-xl font-bold uppercase mb-6 text-zone-text border-b border-zone-border pb-2 font-mono transition-colors">
       {{ isEditMode ? 'Edycja Strefy' : 'Nowa Strefa' }}
     </h3>
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5 font-mono text-sm">
-      
+
       <div>
-        <label class="block mb-1 font-bold text-gray-700">KRYPTONIM / NAZWA</label>
-        <input formControlName="name" type="text" 
-               class="w-full border border-gray-400 p-2 focus:outline-none focus:ring-2 focus:ring-zone-green uppercase bg-gray-50 focus:bg-white transition">
-        
+        <label class="block mb-1 font-bold text-zone-text opacity-80 transition-colors">KRYPTONIM / NAZWA</label>
+        <input formControlName="name" type="text"
+               class="w-full border border-zone-border p-2 focus:outline-none focus:ring-2 focus:ring-zone-green uppercase bg-zone-panel text-zone-text transition-colors">
+
         <small *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="text-red-600 font-bold block mt-1">
           * WYMAGANA NAZWA
         </small>
       </div>
 
       <div>
-        <label class="block mb-1 font-bold text-gray-700">RAPORT / OPIS</label>
+        <label class="block mb-1 font-bold text-zone-text opacity-80 transition-colors">RAPORT / OPIS</label>
         <textarea formControlName="description" rows="5"
-                  class="w-full border border-gray-400 p-2 focus:outline-none focus:ring-2 focus:ring-zone-green bg-gray-50 focus:bg-white transition"></textarea>
-        
+                  class="w-full border border-zone-border p-2 focus:outline-none focus:ring-2 focus:ring-zone-green bg-zone-panel text-zone-text transition-colors"></textarea>
+
         <small *ngIf="form.get('description')?.invalid && form.get('description')?.touched" class="text-red-600 font-bold block mt-1">
           * WYMAGANY OPIS
         </small>
@@ -30,41 +30,56 @@
 
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label class="block mb-1 font-bold text-gray-700">SZEROKOŚĆ (LAT)</label>
+          <label class="block mb-1 font-bold text-zone-text opacity-80 transition-colors">SZEROKOŚĆ (LAT)</label>
           <input formControlName="latitude" type="number" step="any"
-                 class="w-full border border-gray-400 p-2 focus:outline-none focus:ring-2 focus:ring-zone-green bg-gray-50 focus:bg-white">
+                 class="w-full border border-zone-border p-2 focus:outline-none focus:ring-2 focus:ring-zone-green bg-zone-panel text-zone-text transition-colors">
         </div>
-        
+
         <div>
-          <label class="block mb-1 font-bold text-gray-700">DŁUGOŚĆ (LNG)</label>
+          <label class="block mb-1 font-bold text-zone-text opacity-80 transition-colors">DŁUGOŚĆ (LNG)</label>
           <input formControlName="longitude" type="number" step="any"
-                 class="w-full border border-gray-400 p-2 focus:outline-none focus:ring-2 focus:ring-zone-green bg-gray-50 focus:bg-white">
+                 class="w-full border border-zone-border p-2 focus:outline-none focus:ring-2 focus:ring-zone-green bg-zone-panel text-zone-text transition-colors">
         </div>
       </div>
 
       <div>
-        <label class="block mb-1 font-bold text-gray-700">MATERIAŁ DOWODOWY (FOTO)</label>
-        <div class="border border-gray-400 p-2 bg-gray-50">
-          <input type="file" (change)="onFileSelect($event)" accept="image/*" class="w-full text-xs">
+        <label class="block mb-1 font-bold text-zone-text opacity-80 transition-colors">MATERIAŁ DOWODOWY (FOTO)</label>
+
+        <div class="border border-zone-border p-4 bg-zone-panel flex items-center justify-between transition-colors relative group">
+
+          <input type="file" #fileInput (change)="onFileSelect($event)" accept="image/*" class="hidden">
+
+          <button type="button" (click)="fileInput.click()"
+                  class="px-4 py-2 font-bold uppercase text-xs transition cursor-pointer flex items-center gap-2 border border-zone-border rounded-sm
+                         bg-gray-200 text-gray-800 hover:bg-gray-300
+                         dark:bg-zone-dark dark:text-white dark:hover:bg-gray-700 dark:hover:border-zone-green">
+             <span>📁</span> WYBIERZ PLIK
+          </button>
+
+          <span class="text-xs text-zone-text opacity-60 truncate ml-4 flex-1 transition-colors">
+            {{ selectedFile?.name || 'Brak wybranego pliku' }}
+          </span>
+
         </div>
-        <p *ngIf="isEditMode" class="text-xs text-gray-500 mt-1 italic">
+
+        <p *ngIf="isEditMode" class="text-xs text-zone-text opacity-50 mt-1 italic transition-colors">
           POZOSTAW PUSTE, ABY ZACHOWAĆ OBECNE ZDJĘCIE.
         </p>
       </div>
 
-      <div *ngIf="errorMessage" class="bg-red-100 border-l-4 border-red-500 text-red-700 p-3 font-bold text-xs uppercase">
+      <div *ngIf="errorMessage" class="bg-red-100 dark:bg-red-900/20 border-l-4 border-red-500 text-red-700 dark:text-red-400 p-3 font-bold text-xs uppercase transition-colors">
         {{ errorMessage }}
       </div>
 
-      <div class="flex justify-end space-x-3 mt-8 pt-4 border-t border-gray-200">
-        
-        <a routerLink="/my-locations" 
-           class="px-4 py-2 border border-gray-400 text-gray-600 hover:bg-gray-200 font-bold uppercase cursor-pointer no-underline flex items-center">
+      <div class="flex justify-end space-x-3 mt-8 pt-4 border-t border-zone-border transition-colors">
+
+        <a routerLink="/my-locations"
+           class="px-4 py-2 border border-zone-border text-zone-text hover:bg-gray-200 dark:hover:bg-gray-700 font-bold uppercase cursor-pointer no-underline flex items-center transition-colors">
           Przerwij
         </a>
 
         <button type="submit" [disabled]="form.invalid"
-                class="px-6 py-2 bg-zone-green text-black border border-green-600 hover:bg-black hover:text-white hover:border-black font-bold uppercase transition disabled:opacity-50 disabled:cursor-not-allowed">
+                class="px-6 py-2 bg-zone-green text-black border border-green-600 hover:bg-zone-green-dark hover:text-white font-bold uppercase transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer border-transparent hover:border-white">
           {{ isEditMode ? 'Zatwierdź Zmiany' : 'Dodaj do Bazy' }}
         </button>
       </div>

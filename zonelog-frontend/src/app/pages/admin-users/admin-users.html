@@ -1,91 +1,90 @@
-<div class="space-y-6">
-  
-  <div class="bg-white border border-gray-400 p-6 shadow-lg">
-    
+<div class="space-y-6 bg-zone-gray min-h-screen p-6"> <div class="bg-zone-panel border border-zone-border p-6 shadow-lg transition-colors duration-300">
+
     <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b-4 border-zone-green pb-4">
       <div>
-        <h2 class="text-2xl font-bold uppercase tracking-widest text-gray-900">
+        <h2 class="text-2xl font-bold uppercase tracking-widest text-zone-text transition-colors">
           Zarządzanie Personelem
         </h2>
-        <p class="text-xs font-mono text-gray-500 mt-1">BAZA DANYCH UŻYTKOWNIKÓW: {{ total }} REKORDÓW</p>
+        <p class="text-xs font-mono text-zone-text opacity-60 mt-1 transition-colors">BAZA DANYCH UŻYTKOWNIKÓW: {{ total }} REKORDÓW</p>
       </div>
-      
-      <div class="flex mt-4 md:mt-0 w-full md:w-auto gap-2">
-  
-  <input 
-    [(ngModel)]="searchTerm" 
-    (keyup.enter)="onSearch()" 
-    type="text" 
-    placeholder="SZUKAJ PO NAZWIE..." 
-    class="flex-grow p-2 border border-gray-400 bg-gray-50 focus:bg-white text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-zone-green w-full md:w-64"
-  >
-  
-  <button (click)="onSearch()" class="bg-zone-dark text-white px-6 py-2 text-sm hover:bg-gray-800 uppercase font-bold transition border-b-2 border-zone-green hover:border-zone-green-dark shadow-sm">
-    Szukaj
-  </button>
 
-</div>
+      <div class="flex mt-4 md:mt-0 w-full md:w-auto gap-2">
+        <input
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="onSearch()"
+          type="text"
+          placeholder="SZUKAJ PO NAZWIE..."
+          class="flex-grow p-2 border border-zone-border bg-gray-50 dark:bg-white/5 focus:bg-white dark:focus:bg-black/40 text-zone-text text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-zone-green w-full md:w-64 transition-colors"
+        >
+
+        <button (click)="onSearch()" class="bg-zone-dark text-white px-6 py-2 text-sm hover:bg-gray-800 uppercase font-bold transition border-b-2 border-zone-green hover:border-zone-green-dark shadow-sm cursor-pointer">
+          Szukaj
+        </button>
+      </div>
     </div>
 
     <div class="overflow-x-auto">
-      <table class="w-full text-left border-collapse border border-gray-300">
+      <table class="w-full text-left border-collapse border border-zone-border transition-colors">
         <thead>
-          <tr class="bg-gray-100 text-gray-700 uppercase text-xs font-bold font-mono select-none">
-            <th (click)="onSort('id')" class="p-3 border border-gray-300 cursor-pointer hover:bg-gray-200 transition">
+          <tr class="bg-gray-100 dark:bg-white/5 text-zone-text uppercase text-xs font-bold font-mono select-none transition-colors">
+
+            <th (click)="onSort('id')" class="p-3 border border-zone-border cursor-pointer hover:bg-gray-200 dark:hover:bg-white/10 transition">
               ID <span class="text-zone-green">{{ getSortIcon('id') }}</span>
             </th>
-            
-            <th (click)="onSort('name')" class="p-3 border border-gray-300 cursor-pointer hover:bg-gray-200 transition">
+
+            <th (click)="onSort('name')" class="p-3 border border-zone-border cursor-pointer hover:bg-gray-200 dark:hover:bg-white/10 transition">
               Użytkownik <span class="text-zone-green">{{ getSortIcon('name') }}</span>
             </th>
-            
-            <th (click)="onSort('email')" class="p-3 border border-gray-300 cursor-pointer hover:bg-gray-200 transition">
+
+            <th (click)="onSort('email')" class="p-3 border border-zone-border cursor-pointer hover:bg-gray-200 dark:hover:bg-white/10 transition">
               Email <span class="text-zone-green">{{ getSortIcon('email') }}</span>
             </th>
-            
-            <th (click)="onSort('role')" class="p-3 border border-gray-300 cursor-pointer hover:bg-gray-200 transition">
+
+            <th (click)="onSort('role')" class="p-3 border border-zone-border cursor-pointer hover:bg-gray-200 dark:hover:bg-white/10 transition">
               Rola <span class="text-zone-green">{{ getSortIcon('role') }}</span>
             </th>
-            
-            <th class="p-3 border border-gray-300 text-center">
+
+            <th class="p-3 border border-zone-border text-center">
               Akcje
             </th>
           </tr>
         </thead>
-        <tbody class="text-sm font-mono text-gray-800">
-          <tr *ngFor="let user of users" class="hover:bg-green-50 transition border-b border-gray-200">
-            <td class="p-3 border border-gray-200 text-gray-500">#{{ user.id }}</td>
-            
-            <td class="p-3 border border-gray-200 font-bold flex items-center gap-2">
-               <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-xs">
+        <tbody class="text-sm font-mono text-zone-text transition-colors">
+          <tr *ngFor="let user of users" class="hover:bg-green-50 dark:hover:bg-white/5 transition border-b border-zone-border">
+
+            <td class="p-3 border border-zone-border text-zone-text opacity-70">#{{ user.id }}</td>
+
+            <td class="p-3 border border-zone-border font-bold flex items-center gap-2">
+               <div class="w-8 h-8 bg-gray-300 dark:bg-gray-700 rounded-full flex items-center justify-center text-xs transition-colors">
                  {{ user.name.charAt(0) }}
                </div>
                {{ user.name }}
             </td>
-            
-            <td class="p-3 border border-gray-200">{{ user.email }}</td>
-            
-            <td class="p-3 border border-gray-200">
+
+            <td class="p-3 border border-zone-border">{{ user.email }}</td>
+
+            <td class="p-3 border border-zone-border">
               <span [ngClass]="{
                 'bg-zone-alert text-black': user.role === 'admin',
-                'bg-gray-200 text-gray-600': user.role !== 'admin'
-              }" class="px-2 py-1 text-xs font-bold rounded-sm uppercase tracking-wide">
+                'bg-gray-200 text-gray-600 dark:bg-white/10 dark:text-gray-300': user.role !== 'admin'
+              }" class="px-2 py-1 text-xs font-bold rounded-sm uppercase tracking-wide transition-colors">
                 {{ user.role }}
               </span>
             </td>
-            
-            <td class="p-3 border border-gray-200 text-center space-x-2">
-              <button (click)="openEditModal(user)" class="text-blue-600 hover:text-white hover:bg-blue-600 px-2 py-1 transition uppercase text-xs font-bold border border-transparent hover:border-blue-800 rounded-sm">
+
+            <td class="p-3 border border-zone-border text-center space-x-2">
+              <button (click)="openEditModal(user)" class="text-blue-600 dark:text-blue-400 hover:text-white hover:bg-blue-600 px-2 py-1 transition uppercase text-xs font-bold border border-transparent hover:border-blue-800 rounded-sm cursor-pointer">
                 EDYTUJ
               </button>
-              
-              <button (click)="deleteUser(user.id)" class="text-red-600 hover:text-white hover:bg-red-600 px-2 py-1 transition uppercase text-xs font-bold border border-transparent hover:border-red-800 rounded-sm">
+
+              <button (click)="deleteUser(user.id)" class="text-red-600 dark:text-red-400 hover:text-white hover:bg-red-600 px-2 py-1 transition uppercase text-xs font-bold border border-transparent hover:border-red-800 rounded-sm cursor-pointer">
                 USUŃ
               </button>
             </td>
-          
+          </tr>
+
           <tr *ngIf="users.length === 0">
-            <td colspan="5" class="p-8 text-center text-gray-500 font-mono italic">
+            <td colspan="5" class="p-8 text-center text-zone-text opacity-50 font-mono italic border border-zone-border">
               BRAK DANYCH W SYSTEMIE. ZMIEŃ KRYTERIA WYSZUKIWANIA.
             </td>
           </tr>
@@ -93,16 +92,16 @@
       </table>
     </div>
 
-    <div *ngIf="lastPage > 1" class="flex justify-between items-center mt-6 pt-4 border-t border-gray-300 font-mono text-xs">
-      <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1" 
-              class="px-4 py-2 border border-gray-400 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed uppercase bg-gray-50">
+    <div *ngIf="lastPage > 1" class="flex justify-between items-center mt-6 pt-4 border-t border-zone-border font-mono text-xs transition-colors">
+      <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1"
+              class="px-4 py-2 border border-zone-border text-zone-text hover:bg-gray-200 dark:hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed uppercase bg-gray-50 dark:bg-white/5 transition-colors cursor-pointer">
         &laquo; Poprzednia
       </button>
-      
-      <span class="text-gray-600 font-bold">STRONA {{ currentPage }} Z {{ lastPage }}</span>
-      
-      <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === lastPage" 
-              class="px-4 py-2 border border-gray-400 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed uppercase bg-gray-50">
+
+      <span class="text-zone-text font-bold">STRONA {{ currentPage }} Z {{ lastPage }}</span>
+
+      <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === lastPage"
+              class="px-4 py-2 border border-zone-border text-zone-text hover:bg-gray-200 dark:hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed uppercase bg-gray-50 dark:bg-white/5 transition-colors cursor-pointer">
         Następna &raquo;
       </button>
     </div>
@@ -111,39 +110,39 @@
 </div>
 
 <div *ngIf="isEditing" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-  <div class="bg-white w-full max-w-md border-2 border-zone-green shadow-2xl p-6">
-    
-    <h3 class="text-xl font-bold uppercase mb-4 text-gray-800 border-b border-gray-300 pb-2">
+  <div class="bg-zone-panel w-full max-w-md border-2 border-zone-green shadow-2xl p-6 transition-colors duration-300">
+
+    <h3 class="text-xl font-bold uppercase mb-4 text-zone-text border-b border-zone-border pb-2 transition-colors">
       Edycja Profilu
     </h3>
 
     <form (ngSubmit)="saveUser()" class="space-y-4 font-mono text-sm">
-      
+
       <div>
-        <label class="block mb-1 font-bold">KRYPTONIM / NAZWA</label>
-        <input [(ngModel)]="editData.name" name="editName" type="text" required 
-               class="w-full border border-gray-400 p-2 focus:ring-2 focus:ring-zone-green outline-none uppercase">
+        <label class="block mb-1 font-bold text-zone-text opacity-80">KRYPTONIM / NAZWA</label>
+        <input [(ngModel)]="editData.name" name="editName" type="text" required
+               class="w-full border border-zone-border p-2 bg-white dark:bg-black/20 text-zone-text focus:ring-2 focus:ring-zone-green outline-none uppercase transition-colors">
       </div>
 
       <div>
-        <label class="block mb-1 font-bold">EMAIL</label>
-        <input [(ngModel)]="editData.email" name="editEmail" type="email" required 
-               class="w-full border border-gray-400 p-2 focus:ring-2 focus:ring-zone-green outline-none">
+        <label class="block mb-1 font-bold text-zone-text opacity-80">EMAIL</label>
+        <input [(ngModel)]="editData.email" name="editEmail" type="email" required
+               class="w-full border border-zone-border p-2 bg-white dark:bg-black/20 text-zone-text focus:ring-2 focus:ring-zone-green outline-none transition-colors">
       </div>
 
       <div>
-        <label class="block mb-1 font-bold">ROLA SYSTEMOWA</label>
-        <select [(ngModel)]="editData.role" name="editRole" class="w-full border border-gray-400 p-2 focus:ring-2 focus:ring-zone-green outline-none uppercase bg-white">
-          <option value="user">USER (Eksplorator)</option>
-          <option value="admin">ADMIN (Zarządca)</option>
+        <label class="block mb-1 font-bold text-zone-text opacity-80">ROLA SYSTEMOWA</label>
+        <select [(ngModel)]="editData.role" name="editRole" class="w-full border border-zone-border p-2 bg-white dark:bg-black/20 text-zone-text focus:ring-2 focus:ring-zone-green outline-none uppercase transition-colors">
+          <option value="user" class="text-black">USER (Eksplorator)</option>
+          <option value="admin" class="text-black">ADMIN (Zarządca)</option>
         </select>
       </div>
 
-      <div class="flex justify-end space-x-2 mt-6 pt-4 border-t border-gray-200">
-        <button type="button" (click)="closeEditModal()" class="px-4 py-2 border border-gray-400 text-gray-600 hover:bg-gray-100 font-bold uppercase">
+      <div class="flex justify-end space-x-2 mt-6 pt-4 border-t border-zone-border">
+        <button type="button" (click)="closeEditModal()" class="px-4 py-2 border border-zone-border text-zone-text hover:bg-gray-100 dark:hover:bg-white/10 font-bold uppercase cursor-pointer transition-colors">
           Anuluj
         </button>
-        <button type="submit" class="px-4 py-2 bg-zone-green text-black border border-green-600 hover:bg-zone-green-dark hover:text-white font-bold uppercase transition">
+        <button type="submit" class="px-4 py-2 bg-zone-green text-black border border-green-600 hover:bg-zone-green-dark hover:text-white font-bold uppercase transition cursor-pointer">
           Zapisz Zmiany
         </button>
       </div>

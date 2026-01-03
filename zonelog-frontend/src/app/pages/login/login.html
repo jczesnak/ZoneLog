@@ -1,79 +1,78 @@
-<div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
-  <div class="sm:mx-auto sm:w-full sm:max-w-sm">
-    <h2 class="mt-10 text-center text-3xl font-bold tracking-tight text-gray-900 uppercase">
+<div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8 bg-zone-gray transition-colors duration-300"> <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+    <h2 class="mt-10 text-center text-3xl font-bold tracking-tight text-zone-text uppercase transition-colors">
       {{ needs2FA ? 'Weryfikacja 2FA' : 'Logowanie' }}
     </h2>
-    <p class="text-center text-sm text-gray-500 font-mono mt-2">
+    <p class="text-center text-sm text-zone-text opacity-60 font-mono mt-2 transition-colors">
       {{ needs2FA ? 'Wprowadź kod z aplikacji Authenticator.' : 'Wprowadź poświadczenia, aby uzyskać dostęp do systemu.' }}
     </p>
   </div>
 
   <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-    <div class="bg-white p-8 border border-gray-400 shadow-lg relative">
+    <div class="bg-zone-panel p-8 border border-zone-border shadow-lg relative transition-colors duration-300">
 
       <form class="space-y-6" (ngSubmit)="onLogin()">
 
         <div *ngIf="!needs2FA">
           <div>
-            <label for="email" class="block text-sm font-mono font-medium leading-6 text-gray-900 uppercase">Email</label>
+            <label for="email" class="block text-sm font-mono font-medium leading-6 text-zone-text uppercase">Email</label>
             <div class="mt-2">
               <input [(ngModel)]="loginObj.email" name="email" id="email" type="email" required
-                     class="block w-full border-0 py-2 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6">
+                     class="block w-full border-0 py-2 px-3 text-zone-text shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6 bg-white dark:bg-white/5 transition-colors">
             </div>
           </div>
 
           <div class="mt-6">
             <div class="flex items-center justify-between">
-              <label for="password" class="block text-sm font-mono font-medium leading-6 text-gray-900 uppercase">Hasło</label>
+              <label for="password" class="block text-sm font-mono font-medium leading-6 text-zone-text uppercase">Hasło</label>
             </div>
             <div class="mt-2">
               <input [(ngModel)]="loginObj.password" name="password" id="password" type="password" required
-                     class="block w-full border-0 py-2 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6">
+                     class="block w-full border-0 py-2 px-3 text-zone-text shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6 bg-white dark:bg-white/5 transition-colors">
             </div>
           </div>
         </div>
 
         <div *ngIf="needs2FA" class="animate-pulse-once">
           <div>
-            <label for="code" class="block text-sm font-mono font-medium leading-6 text-gray-900 uppercase text-center mb-2">
+            <label for="code" class="block text-sm font-mono font-medium leading-6 text-zone-text uppercase text-center mb-2">
               Kod weryfikacyjny (6 cyfr)
             </label>
             <div class="mt-2">
               <input [(ngModel)]="loginObj.code" name="code" id="code" type="text" maxlength="6" required autofocus
                      placeholder="000 000"
-                     class="block w-full text-center text-2xl tracking-[0.5em] font-bold border-0 py-3 px-3 text-zone-dark shadow-sm ring-2 ring-inset ring-zone-green placeholder:text-gray-300 focus:ring-2 focus:ring-inset focus:ring-black sm:text-sm sm:leading-6 outline-none">
+                     class="block w-full text-center text-2xl tracking-[0.5em] font-bold border-0 py-3 px-3 text-zone-text shadow-sm ring-2 ring-inset ring-zone-green placeholder:text-gray-500 focus:ring-2 focus:ring-inset focus:ring-zone-text sm:text-sm sm:leading-6 outline-none bg-white dark:bg-white/5 transition-colors">
             </div>
           </div>
         </div>
 
         <div class="mt-4 text-center" *ngIf="!needs2FA">
-          <a routerLink="/forgot-password" class="text-xs text-gray-500 hover:text-zone-green font-mono transition">
+          <a routerLink="/forgot-password" class="text-xs text-gray-500 dark:text-gray-400 hover:text-zone-green font-mono transition cursor-pointer">
           [ ZAPOMNIAŁEM HASŁA ]
           </a>
         </div>
 
-        <div *ngIf="errorMessage" class="bg-red-100 border-l-4 border-red-500 text-red-700 p-2 text-sm font-mono mt-4" role="alert">
+        <div *ngIf="errorMessage" class="bg-red-100 dark:bg-red-900/30 border-l-4 border-red-500 text-red-700 dark:text-red-200 p-2 text-sm font-mono mt-4 transition-colors" role="alert">
           <p class="font-bold">Błąd:</p>
           <p>{{ errorMessage }}</p>
         </div>
 
         <div>
-          <button type="submit" class="flex w-full justify-center bg-zone-dark px-3 py-2 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 uppercase tracking-widest border-b-4 border-zone-green hover:border-zone-green-dark transition-all mt-6">
+          <button type="submit" class="flex w-full justify-center bg-zone-dark text-white dark:bg-black dark:border dark:border-zone-green px-3 py-2 text-sm font-semibold leading-6 shadow-sm hover:bg-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 uppercase tracking-widest border-b-4 border-zone-green hover:border-zone-green-dark transition-all mt-6 cursor-pointer">
             {{ needs2FA ? 'Zatwierdź Kod' : 'Zaloguj się' }}
           </button>
         </div>
 
         <div *ngIf="needs2FA" class="text-center mt-4">
-          <button type="button" (click)="cancel2FA()" class="text-xs text-gray-400 hover:text-black uppercase underline">
+          <button type="button" (click)="cancel2FA()" class="text-xs text-gray-400 hover:text-black dark:hover:text-white uppercase underline cursor-pointer">
             Anuluj logowanie
           </button>
         </div>
 
       </form>
 
-      <p class="mt-6 text-center text-sm text-gray-500 font-mono" *ngIf="!needs2FA">
+      <p class="mt-6 text-center text-sm text-zone-text opacity-60 font-mono transition-colors" *ngIf="!needs2FA">
         Brak przepustki?
-        <a routerLink="/register" class="font-semibold leading-6 text-zone-green-dark hover:text-zone-green hover:underline uppercase">
+        <a routerLink="/register" class="font-semibold leading-6 text-zone-green-dark dark:text-zone-green hover:text-zone-green hover:underline uppercase transition-colors cursor-pointer">
         Zarejestruj się
         </a>
       </p>

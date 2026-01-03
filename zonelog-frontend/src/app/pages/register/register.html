@@ -1,51 +1,50 @@
-<div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
-  <div class="sm:mx-auto sm:w-full sm:max-w-sm">
-    <h2 class="mt-10 text-center text-3xl font-bold tracking-tight text-gray-900 uppercase">
+<div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8 bg-zone-gray transition-colors duration-300"> <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+    <h2 class="mt-10 text-center text-3xl font-bold tracking-tight text-zone-text uppercase transition-colors">
       Nowy Użytkownik
     </h2>
-    <p class="text-center text-sm text-gray-500 font-mono mt-2">
+    <p class="text-center text-sm text-zone-text opacity-60 font-mono mt-2 transition-colors">
       Utwórz profil w bazie danych ZoneLog.
     </p>
   </div>
 
   <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-    <div class="bg-white p-8 border border-gray-400 shadow-lg">
+    <div class="bg-zone-panel p-8 border border-zone-border shadow-lg transition-colors duration-300">
       <form class="space-y-6" (ngSubmit)="onRegister()">
-        
+
         <div>
-          <label for="name" class="block text-sm font-mono font-medium leading-6 text-gray-900 uppercase">Kryptonim / Imię</label>
+          <label for="name" class="block text-sm font-mono font-medium leading-6 text-zone-text uppercase">Kryptonim / Imię</label>
           <div class="mt-2">
-            <input [(ngModel)]="registerObj.name" name="name" id="name" type="text" required 
-                   class="block w-full border-0 py-2 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6">
+            <input [(ngModel)]="registerObj.name" name="name" id="name" type="text" required
+                   class="block w-full border-0 py-2 px-3 text-zone-text shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6 bg-white dark:bg-white/5 transition-colors">
           </div>
         </div>
 
         <div>
-          <label for="email" class="block text-sm font-mono font-medium leading-6 text-gray-900 uppercase">Email</label>
+          <label for="email" class="block text-sm font-mono font-medium leading-6 text-zone-text uppercase">Email</label>
           <div class="mt-2">
-            <input [(ngModel)]="registerObj.email" name="email" id="email" type="email" required 
-                   class="block w-full border-0 py-2 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6">
+            <input [(ngModel)]="registerObj.email" name="email" id="email" type="email" required
+                   class="block w-full border-0 py-2 px-3 text-zone-text shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6 bg-white dark:bg-white/5 transition-colors">
           </div>
         </div>
 
         <div>
-          <label for="password" class="block text-sm font-mono font-medium leading-6 text-gray-900 uppercase">Hasło</label>
+          <label for="password" class="block text-sm font-mono font-medium leading-6 text-zone-text uppercase">Hasło</label>
           <div class="mt-2">
-            <input [(ngModel)]="registerObj.password" name="password" id="password" type="password" required 
-                   class="block w-full border-0 py-2 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6">
+            <input [(ngModel)]="registerObj.password" name="password" id="password" type="password" required
+                   class="block w-full border-0 py-2 px-3 text-zone-text shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6 bg-white dark:bg-white/5 transition-colors">
           </div>
         </div>
 
         <div>
-          <button type="submit" class="flex w-full justify-center bg-zone-green px-3 py-2 text-sm font-bold leading-6 text-black shadow-sm hover:bg-zone-green-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 uppercase tracking-widest transition-colors">
+          <button type="submit" class="flex w-full justify-center bg-zone-green px-3 py-2 text-sm font-bold leading-6 text-black shadow-sm hover:bg-zone-green-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 uppercase tracking-widest transition-colors cursor-pointer border border-transparent hover:border-white">
             Zarejestruj się
           </button>
         </div>
       </form>
 
-      <p class="mt-6 text-center text-sm text-gray-500 font-mono">
+      <p class="mt-6 text-center text-sm text-zone-text opacity-60 font-mono transition-colors">
         Posiadasz już konto?
-        <a routerLink="/login" class="font-semibold leading-6 text-zone-green-dark hover:text-zone-green hover:underline uppercase">Zaloguj się</a>
+        <a routerLink="/login" class="font-semibold leading-6 text-zone-green-dark dark:text-zone-green hover:text-zone-green hover:underline uppercase transition-colors cursor-pointer">Zaloguj się</a>
       </p>
     </div>
   </div>

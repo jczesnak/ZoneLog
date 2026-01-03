@@ -1,11 +1,11 @@
 <app-spinner></app-spinner>
 
-<nav class="bg-zone-dark border-b-4 border-zone-green shadow-md">
+<nav class="bg-zone-dark border-b-4 border-zone-green shadow-md transition-colors duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between h-16">
 
       <div class="flex items-center">
-        <span class="text-2xl font-mono font-bold tracking-widest text-zone-green uppercase">
+        <span class="text-2xl font-mono font-bold tracking-widest text-zone-green uppercase select-none">
           Zone<span class="text-white">Log</span>
           <span class="ml-2 text-xs bg-zone-alert text-black px-1 py-0.5 rounded-sm">ver. 1.0</span>
         </span>
@@ -19,16 +19,13 @@
         </ng-container>
 
         <ng-container *ngIf="authService.isLoggedIn()">
-          <ng-container *ngIf="!authService.isAdmin()">
-          
-          <a routerLink="/my-locations" class="px-4 py-2 text-sm font-mono text-gray-300 hover:text-white hover:bg-gray-700 transition uppercase flex items-center gap-2">
-           <span class="hidden md:inline">Moje Lokacje</span>
-          </a>
-          </ng-container>
-        </ng-container>
 
-       <ng-container *ngIf="authService.isLoggedIn()">
-          
+          <ng-container *ngIf="!authService.isAdmin()">
+            <a routerLink="/my-locations" class="px-4 py-2 text-sm font-mono text-gray-300 hover:text-white hover:bg-gray-700 transition uppercase flex items-center gap-2">
+              <span class="hidden md:inline">Moje Lokacje</span>
+            </a>
+          </ng-container>
+
           <ng-container *ngIf="authService.isAdmin()">
             <a routerLink="/admin/users" class="hidden md:inline-block px-3 py-1 mr-4 text-xs font-mono font-bold border border-zone-alert text-zone-alert hover:bg-zone-alert hover:text-black transition uppercase tracking-wider">
               [PANEL ADMINA]
@@ -36,7 +33,6 @@
           </ng-container>
 
           <a routerLink="/profile" class="flex items-center mr-4 group cursor-pointer border-r border-gray-600 pr-4">
-            
             <div class="text-right mr-3 hidden sm:block">
               <div class="text-gray-200 text-sm font-bold font-mono uppercase group-hover:text-zone-green transition">
                 {{ user?.name }}
@@ -60,18 +56,24 @@
 
         </ng-container>
 
-        
+        <button (click)="themeService.toggleTheme()"
+                class="ml-3 p-2 rounded-sm text-gray-400 hover:text-white hover:bg-gray-700 transition border border-transparent hover:border-gray-500"
+                title="Zmień motyw">
+          <span *ngIf="themeService.isDarkMode()" class="text-xl">🌞</span>
+          <span *ngIf="!themeService.isDarkMode()" class="text-xl">🌑</span>
+        </button>
+
       </div>
     </div>
   </div>
 </nav>
 
-<main class="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
+<main class="bg-zone-gray max-w-7xl mx-auto py-8 sm:px-6 lg:px-8 min-h-screen">
   <router-outlet></router-outlet>
 </main>
 
-<footer class="bg-zone-dark text-gray-500 py-6 text-center text-xs font-mono border-t border-gray-700 mt-auto">
+<footer class="bg-zone-dark text-gray-500 py-6 text-center text-xs font-mono border-t border-gray-700 mt-auto transition-colors duration-300">
   ZONE_LOG SYSTEM // URBEX GROUP // 2025
-
+  <br>
   // PROJEKT AI2
 </footer>

@@ -1,17 +1,18 @@
-<div class="p-6">
-  <div class="bg-white border-l-8 border-zone-dark shadow-lg p-6">
-    
-    <div class="flex justify-between items-center mb-6 border-b-2 border-gray-200 pb-4">
-      <h2 class="text-2xl font-bold uppercase tracking-widest font-mono text-gray-800">
+<div class="p-6 bg-zone-gray min-h-screen"> <div class="bg-zone-panel border-l-8 border-zone-dark shadow-lg p-6 transition-colors duration-300">
+
+    <div class="flex justify-between items-center mb-6 border-b-2 border-zone-border pb-4">
+      <h2 class="text-2xl font-bold uppercase tracking-widest font-mono text-zone-text">
         Rejestr Lokalizacji (ADMIN)
       </h2>
-      <span class="bg-zone-dark text-white px-3 py-1 text-xs font-mono rounded">TRYB: GOD MODE</span>
+      <span class="bg-zone-dark text-white px-3 py-1 text-xs font-mono rounded border border-zone-green shadow-sm">
+        TRYB: GOD MODE
+      </span>
     </div>
 
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse">
         <thead>
-          <tr class="bg-gray-800 text-white uppercase text-xs font-mono">
+          <tr class="bg-zone-panel text-zone-text uppercase text-xs font-mono border-b border-zone-border">
             <th class="p-3">ID</th>
             <th class="p-3">Obraz</th>
             <th class="p-3">Nazwa / Zgłaszający</th>
@@ -19,58 +20,66 @@
             <th class="p-3 text-center">Akcje</th>
           </tr>
         </thead>
-        <tbody class="text-sm font-mono text-gray-700">
-          <tr *ngFor="let loc of locations" class="border-b border-gray-200 hover:bg-gray-50 transition">
-            
-            <td class="p-3 font-bold text-gray-500">#{{ loc.id }}</td>
-            
+
+        <tbody class="text-sm font-mono text-zone-text">
+          <tr *ngFor="let loc of locations"
+              class="border-b border-zone-border hover:bg-zone-gray transition">
+
+            <td class="p-3 font-bold opacity-60">#{{ loc.id }}</td>
+
             <td class="p-3">
-              <div *ngIf="loc.image_path; else noImg" 
-                   class="w-16 h-16 border border-gray-300 bg-white p-1 cursor-zoom-in hover:scale-105 transition"
+              <div *ngIf="loc.image_path; else noImg"
+                   class="w-16 h-16 border border-zone-border bg-zone-panel p-1 cursor-zoom-in hover:scale-105 transition"
                    (click)="openImage(loc.image_path)">
-                <img [src]="'http://127.0.0.1:8000/storage/' + loc.image_path" class="w-full h-full object-cover">
+                <img [src]="'http://127.0.0.1:8000/storage/' + loc.image_path"
+                     class="w-full h-full object-cover">
               </div>
+
               <ng-template #noImg>
-                <div class="w-16 h-16 bg-gray-100 flex items-center justify-center text-xs text-gray-400 border border-gray-300">
+                <div
+                  class="w-16 h-16 bg-zone-gray flex items-center justify-center text-xs opacity-40 border border-zone-border">
                   BRAK
                 </div>
               </ng-template>
             </td>
 
             <td class="p-3">
-              <div class="font-bold uppercase text-gray-900">{{ loc.name }}</div>
-              <div class="text-xs text-gray-500">Autor: {{ loc.user?.name || 'Nieznany' }}</div>
-              <div class="text-xs text-gray-400 truncate w-48">{{ loc.description }}</div>
+              <div class="font-bold uppercase">{{ loc.name }}</div>
+              <div class="text-xs opacity-60">
+                Autor: {{ loc.user?.name || 'Nieznany' }}
+              </div>
+              <div class="text-xs opacity-40 truncate w-48">
+                {{ loc.description }}
+              </div>
             </td>
 
             <td class="p-3">
-              <span [ngClass]="{
-                'bg-yellow-200 text-yellow-800': loc.status === 'new',
-                'bg-green-200 text-green-800': loc.status === 'approved',
-                'bg-red-200 text-red-800': loc.status === 'rejected'
-              }" class="px-2 py-1 rounded text-xs font-bold uppercase border border-opacity-20 border-black">
+              <span
+                [ngClass]="{
+                  'bg-yellow-200 text-yellow-800 border-yellow-300': loc.status === 'new',
+                  'bg-green-200 text-green-800 border-green-300': loc.status === 'approved',
+                  'bg-red-200 text-red-800 border-red-300': loc.status === 'rejected'
+                }"
+                class="px-2 py-1 rounded text-xs font-bold uppercase border">
                 {{ loc.status }}
               </span>
             </td>
 
             <td class="p-3 text-center space-x-2">
-              <button *ngIf="loc.status !== 'approved'" 
+              <button *ngIf="loc.status !== 'approved'"
                       (click)="changeStatus(loc.id, 'approved')"
-                      class="bg-green-600 hover:bg-green-700 text-white px-2 py-1 text-xs rounded shadow uppercase"
-                      title="Zatwierdź">
+                      class="bg-green-600 hover:bg-green-700 text-white px-2 py-1 text-xs rounded shadow uppercase transition">
                 ✅ OK
               </button>
 
-              <button *ngIf="loc.status !== 'rejected'" 
+              <button *ngIf="loc.status !== 'rejected'"
                       (click)="changeStatus(loc.id, 'rejected')"
-                      class="bg-orange-500 hover:bg-orange-600 text-white px-2 py-1 text-xs rounded shadow uppercase"
-                      title="Odrzuć">
+                      class="bg-orange-500 hover:bg-orange-600 text-white px-2 py-1 text-xs rounded shadow uppercase transition">
                 ⛔ Odrzuć
               </button>
 
               <button (click)="deleteLocation(loc.id)"
-                      class="bg-red-600 hover:bg-red-700 text-white px-2 py-1 text-xs rounded shadow uppercase"
-                      title="Usuń całkowicie">
+                      class="bg-red-600 hover:bg-red-700 text-white px-2 py-1 text-xs rounded shadow uppercase transition">
                 🗑️
               </button>
             </td>
@@ -81,8 +90,16 @@
     </div>
   </div>
 
-  <div *ngIf="selectedImage" (click)="closeImage()" class="fixed inset-0 bg-black/95 z-50 flex items-center justify-center cursor-pointer p-4">
-    <img [src]="selectedImage" (click)="$event.stopPropagation()" class="max-w-full max-h-screen border-2 border-white shadow-2xl">
-    <button (click)="closeImage()" class="absolute top-5 right-5 text-white text-4xl">&times;</button>
+  <div *ngIf="selectedImage"
+       (click)="closeImage()"
+       class="fixed inset-0 bg-black/95 z-50 flex items-center justify-center cursor-pointer p-4">
+    <img [src]="selectedImage"
+         (click)="$event.stopPropagation()"
+         class="max-w-full max-h-screen border-2 border-zone-green shadow-2xl">
+    <button
+      (click)="closeImage()"
+      class="absolute top-5 right-5 text-white text-4xl hover:text-zone-green transition">
+      &times;
+    </button>
   </div>
 </div>

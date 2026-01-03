@@ -1,99 +1,97 @@
-<div class="space-y-6 p-6">
-  
-  <div class="bg-white border border-gray-400 p-6 shadow-lg">
-    
+<div class="space-y-6 p-6 bg-zone-gray min-h-screen"> <div class="bg-zone-panel border border-zone-border p-6 shadow-lg transition-colors duration-300">
+
     <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b-4 border-zone-green pb-4">
       <div>
-        <h2 class="text-2xl font-bold uppercase tracking-widest text-gray-900 font-mono">
+        <h2 class="text-2xl font-bold uppercase tracking-widest text-zone-text font-mono transition-colors">
           Moje Strefy
         </h2>
-        <p class="text-xs font-mono text-gray-500 mt-1">
+        <p class="text-xs font-mono text-zone-text opacity-60 mt-1 transition-colors">
           ZARZĄDZANIE WŁASNYMI PUNKTAMI OBSERWACYJNYMI
         </p>
       </div>
-      
-      <a routerLink="/my-locations/add" 
-         class="bg-zone-dark text-white px-6 py-2 text-sm hover:bg-gray-800 uppercase font-bold transition border-b-2 border-zone-green hover:border-zone-green-dark shadow-sm no-underline font-mono flex items-center gap-2">
-         <span>+</span> Dodaj Nową Lokalizację
+
+      <a routerLink="/my-locations/add"
+         class="bg-zone-dark text-white px-6 py-2 text-sm hover:bg-gray-800 uppercase font-bold transition border-b-2 border-zone-green hover:border-zone-green-dark shadow-sm no-underline font-mono flex items-center gap-2 cursor-pointer">
+          <span>+</span> Dodaj Nową Lokalizację
       </a>
     </div>
 
     <div class="overflow-x-auto">
-      <table class="w-full text-left border-collapse border border-gray-300">
+      <table class="w-full text-left border-collapse border border-zone-border transition-colors">
         <thead>
-          <tr class="bg-gray-100 text-gray-700 uppercase text-xs font-bold font-mono select-none">
-            <th class="p-3 border border-gray-300">FOTO</th>
-            <th class="p-3 border border-gray-300">NAZWA / OPIS</th>
-            <th class="p-3 border border-gray-300">WSPÓŁRZĘDNE (GPS)</th>
-            <th class="p-3 border border-gray-300">STATUS</th>
-            <th class="p-3 border border-gray-300 text-center">AKCJE</th>
+          <tr class="bg-gray-100 dark:bg-white/5 text-zone-text uppercase text-xs font-bold font-mono select-none transition-colors">
+            <th class="p-3 border border-zone-border">FOTO</th>
+            <th class="p-3 border border-zone-border">NAZWA / OPIS</th>
+            <th class="p-3 border border-zone-border">WSPÓŁRZĘDNE (GPS)</th>
+            <th class="p-3 border border-zone-border">STATUS</th>
+            <th class="p-3 border border-zone-border text-center">AKCJE</th>
           </tr>
         </thead>
-        <tbody class="text-sm font-mono text-gray-800">
-          
-          <tr *ngFor="let loc of locations" class="hover:bg-green-50 transition border-b border-gray-200">
-            
-            <td class="p-3 border border-gray-200 w-24">
-              <div *ngIf="loc.image_path; else noImage" class="w-20 h-20 border border-gray-300 p-1 bg-white">
-            <img [src]="'http://127.0.0.1:8000/storage/' + loc.image_path" 
-                 (click)="openImage(loc.image_path)"
-                    class="w-full h-full object-cover cursor-zoom-in hover:opacity-80 transition"  alt="Dowód">
-                </div>
+        <tbody class="text-sm font-mono text-zone-text">
+
+          <tr *ngFor="let loc of locations" class="hover:bg-green-50 dark:hover:bg-white/5 transition border-b border-zone-border">
+
+            <td class="p-3 border border-zone-border w-24">
+              <div *ngIf="loc.image_path; else noImage" class="w-20 h-20 border border-zone-border p-1 bg-zone-panel transition-colors">
+                <img [src]="'http://127.0.0.1:8000/storage/' + loc.image_path"
+                   (click)="openImage(loc.image_path)"
+                     class="w-full h-full object-cover cursor-zoom-in hover:opacity-80 transition"  alt="Dowód">
+              </div>
               <ng-template #noImage>
-                <div class="w-20 h-20 bg-gray-100 border border-gray-300 flex items-center justify-center text-xs text-gray-400 text-center p-1">
+                <div class="w-20 h-20 bg-gray-100 dark:bg-white/10 border border-zone-border flex items-center justify-center text-xs text-zone-text opacity-50 text-center p-1 transition-colors">
                   BRAK MATERIAŁU
                 </div>
               </ng-template>
             </td>
-            
-            <td class="p-3 border border-gray-200 align-top">
-              <div class="font-bold text-lg uppercase mb-1">{{ loc.name }}</div>
-              <div class="text-gray-600 text-xs italic line-clamp-2">
+
+            <td class="p-3 border border-zone-border align-top">
+              <div class="font-bold text-lg uppercase mb-1 text-zone-text">{{ loc.name }}</div>
+              <div class="text-zone-text opacity-70 text-xs italic line-clamp-2">
                 {{ loc.description }}
               </div>
             </td>
-            
-            <td class="p-3 border border-gray-200 align-top">
+
+            <td class="p-3 border border-zone-border align-top">
               <div *ngIf="loc.latitude && loc.longitude; else noGps">
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="font-bold text-gray-500 text-xs">LAT:</span> 
-                  <span>{{ loc.latitude }}</span>
+                  <span class="font-bold text-zone-text opacity-50 text-xs">LAT:</span>
+                  <span class="text-zone-text">{{ loc.latitude }}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="font-bold text-gray-500 text-xs">LNG:</span> 
-                  <span>{{ loc.longitude }}</span>
+                  <span class="font-bold text-zone-text opacity-50 text-xs">LNG:</span>
+                  <span class="text-zone-text">{{ loc.longitude }}</span>
                 </div>
               </div>
               <ng-template #noGps>
-                <span class="text-gray-400 text-xs">BRAK DANYCH GPS</span>
+                <span class="text-zone-text opacity-40 text-xs">BRAK DANYCH GPS</span>
               </ng-template>
             </td>
-            
-            <td class="p-3 border border-gray-200 align-top">
+
+            <td class="p-3 border border-zone-border align-top">
               <span [ngClass]="{
-                'bg-yellow-100 text-yellow-800 border-yellow-300': loc.status === 'new',
-                'bg-green-100 text-green-800 border-green-300': loc.status === 'approved',
-                'bg-red-100 text-red-800 border-red-300': loc.status === 'rejected'
-              }" class="px-2 py-1 text-xs font-bold border uppercase tracking-wide inline-block">
+                'bg-yellow-100 text-yellow-800 border-yellow-300 dark:bg-yellow-900/30 dark:text-yellow-200 dark:border-yellow-700': loc.status === 'new',
+                'bg-green-100 text-green-800 border-green-300 dark:bg-green-900/30 dark:text-green-200 dark:border-green-700': loc.status === 'approved',
+                'bg-red-100 text-red-800 border-red-300 dark:bg-red-900/30 dark:text-red-200 dark:border-red-700': loc.status === 'rejected'
+              }" class="px-2 py-1 text-xs font-bold border uppercase tracking-wide inline-block transition-colors">
                 {{ loc.status === 'new' ? 'OCZEKUJE' : (loc.status === 'approved' ? 'ZATWIERDZONA' : 'ODRZUCONA') }}
               </span>
             </td>
-            
-            <td class="p-3 border border-gray-200 text-center space-y-2 align-middle">
-              <a [routerLink]="['/my-locations/edit', loc.id]" 
-                 class="block w-full text-blue-600 hover:text-white hover:bg-blue-600 px-2 py-1 transition uppercase text-xs font-bold border border-transparent hover:border-blue-800 rounded-sm cursor-pointer text-center no-underline">
+
+            <td class="p-3 border border-zone-border text-center space-y-2 align-middle">
+              <a [routerLink]="['/my-locations/edit', loc.id]"
+                 class="block w-full text-blue-600 dark:text-blue-400 hover:text-white hover:bg-blue-600 px-2 py-1 transition uppercase text-xs font-bold border border-transparent hover:border-blue-800 rounded-sm cursor-pointer text-center no-underline">
                 EDYTUJ
               </a>
-              
-              <button (click)="deleteLocation(loc.id)" 
-                      class="block w-full text-red-600 hover:text-white hover:bg-red-600 px-2 py-1 transition uppercase text-xs font-bold border border-transparent hover:border-red-800 rounded-sm">
+
+              <button (click)="deleteLocation(loc.id)"
+                      class="block w-full text-red-600 dark:text-red-400 hover:text-white hover:bg-red-600 px-2 py-1 transition uppercase text-xs font-bold border border-transparent hover:border-red-800 rounded-sm cursor-pointer">
                 USUŃ
               </button>
             </td>
           </tr>
 
           <tr *ngIf="locations.length === 0">
-            <td colspan="5" class="p-8 text-center text-gray-500 font-mono italic">
+            <td colspan="5" class="p-8 text-center text-zone-text opacity-50 font-mono italic border border-zone-border">
               BRAK STREF W REJESTRZE. ROZPOCZNIJ DODAWANIE.
             </td>
           </tr>
@@ -104,18 +102,19 @@
 
   </div>
 </div>
-<div *ngIf="selectedImage" 
+
+<div *ngIf="selectedImage"
      (click)="closeImage()"
      class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 cursor-pointer">
-  
+
   <div class="relative max-w-5xl w-full max-h-screen flex flex-col items-center">
-    
-    <img [src]="selectedImage" 
-         (click)="$event.stopPropagation()" 
+
+    <img [src]="selectedImage"
+         (click)="$event.stopPropagation()"
          class="max-w-full max-h-[85vh] border-2 border-zone-green shadow-2xl cursor-default bg-black">
 
-    <button (click)="closeImage()" 
-            class="mt-4 px-6 py-2 bg-zone-dark text-white border border-zone-green hover:bg-red-600 hover:border-red-600 uppercase font-bold font-mono transition">
+    <button (click)="closeImage()"
+            class="mt-4 px-6 py-2 bg-zone-dark text-white border border-zone-green hover:bg-red-600 hover:border-red-600 uppercase font-bold font-mono transition cursor-pointer">
       Zamknij Podgląd [ESC]
     </button>
   </div>
