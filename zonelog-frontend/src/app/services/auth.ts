@@ -7,18 +7,17 @@ import { tap } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://127.0.0.1:8000/api'; // Adres backendu
+  private apiUrl = 'http://127.0.0.1:8000/api';
 
   constructor(private http: HttpClient) { }
 
-  // Funkcja logowania
   login(data: any): Observable<any> {
     return this.http.post(`${this.apiUrl}/login`, data).pipe(
       tap((response: any) => {
-        // Jeśli logowanie się uda, zapisz token w przeglądarce
-        if (response.authorisation && response.authorisation.token) {
-          localStorage.setItem('token', response.authorisation.token);
-          localStorage.setItem('user', JSON.stringify(response.user));
+        // Zapisujemy dane tylko jeśli logowanie jest pełne (sukces)
+        // Jeśli backend zwróci status '2fa_required' (403), to tu nie wejdzie w 'tap'
+        if (response.status === 'success' && response.authorisation && response.authorisation.token) {
+          this.setSession(response);
         }
       })
     );
@@ -28,12 +27,10 @@ export class AuthService {
     return this.http.post(`${this.apiUrl}/register`, data);
   }
 
-  // Sprawdzenie czy użytkownik jest zalogowany
   isLoggedIn(): boolean {
     return !!localStorage.getItem('token');
   }
 
-  // Wylogowanie
   logout() {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
@@ -47,7 +44,6 @@ export class AuthService {
     return this.http.post(`${this.apiUrl}/forgot-password`, { email });
   }
 
-  // 2. Ustaw nowe hasło (podaj token, email i nowe hasło)
   resetPassword(data: any): Observable<any> {
     return this.http.post(`${this.apiUrl}/reset-password`, data);
   }
@@ -58,22 +54,44 @@ export class AuthService {
 
     const user = JSON.parse(userStr);
 
-    // Jeśli user ma awatar, naprawiamy ścieżkę (jeśli to tylko 'avatars/...')
     if (user.avatar_path && !user.avatar_path.startsWith('http')) {
       user.avatar_url = `http://127.0.0.1:8000/storage/${user.avatar_path}`;
     } else {
-      user.avatar_url = user.avatar_path; // Jeśli null lub już pełny link
+      user.avatar_url = user.avatar_path;
     }
 
     return user;
   }
 
   isAdmin(): boolean {
-  const userString = localStorage.getItem('user');
-  if (userString) {
-    const user = JSON.parse(userString);
-    return user.role === 'admin';
+    const userString = localStorage.getItem('user');
+    if (userString) {
+      const user = JSON.parse(userString);
+      return user.role === 'admin';
+    }
+    return false;
   }
-  return false;
-}
+
+  // Helper do zapisu sesji
+  setSession(response: any) {
+    localStorage.setItem('token', response.authorisation.token);
+    localStorage.setItem('user', JSON.stringify(response.user));
+  }
+
+  // --- METODY 2FA ---
+
+  // 1. Pobierz QR i sekret
+  generate2FA(): Observable<any> {
+    return this.http.post(`${this.apiUrl}/2fa/generate`, {});
+  }
+
+  // 2. Aktywuj kodem
+  enable2FA(code: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/2fa/enable`, { code });
+  }
+
+  // 3. Wyłącz hasłem
+  disable2FA(password: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/2fa/disable`, { password });
+  }
 }
