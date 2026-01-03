@@ -1,12 +1,12 @@
-<div class="min-h-[calc(100vh-64px)] bg-gray-100 p-6 md:p-10">
+<div class="min-h-[calc(100vh-64px)] bg-zone-gray p-6 md:p-10 transition-colors duration-300">
   <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
 
     <div class="md:col-span-1">
-      <div class="bg-white shadow-lg border-t-4 border-zone-green p-6 text-center sticky top-24">
+      <div class="bg-zone-panel shadow-lg border-t-4 border-zone-green p-6 text-center sticky top-24 transition-colors duration-300">
         <div class="relative inline-block mb-6 group">
-          <div class="w-40 h-40 mx-auto bg-gray-200 border-4 border-gray-300 shadow-inner overflow-hidden rounded-sm">
+          <div class="w-40 h-40 mx-auto bg-gray-200 dark:bg-gray-800 border-4 border-gray-300 dark:border-gray-600 shadow-inner overflow-hidden rounded-sm transition-colors">
             <img *ngIf="previewUrl" [src]="previewUrl" class="w-full h-full object-cover">
-            <div *ngIf="!previewUrl" class="w-full h-full flex items-center justify-center bg-zone-dark text-gray-500 font-mono flex-col">
+            <div *ngIf="!previewUrl" class="w-full h-full flex items-center justify-center text-gray-500 font-mono flex-col">
               <span class="text-4xl mb-2">☢️</span>
               <span class="text-xs uppercase">Brak zdjęcia</span>
             </div>
@@ -20,37 +20,42 @@
           </label>
         </div>
 
-        <h2 class="text-2xl font-bold font-mono uppercase text-zone-dark break-words">{{ user.name }}</h2>
+        <h2 class="text-2xl font-bold font-mono uppercase text-zone-text break-words transition-colors">
+          {{ user.name }}
+        </h2>
+
         <div class="mt-3">
-          <span [ngClass]="user.role === 'admin' ? 'bg-zone-alert text-black border-zone-alert' : 'bg-gray-200 text-gray-700 border-gray-300'"
-                class="px-4 py-1 text-sm font-mono font-bold uppercase border-2 tracking-wider">
+          <span [ngClass]="user.role === 'admin' ? 'bg-zone-alert text-black border-zone-alert' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600'"
+                class="px-4 py-1 text-sm font-mono font-bold uppercase border-2 tracking-wider transition-colors">
             {{ user.role === 'admin' ? 'ADMINISTRATOR' : 'EKSPLORATOR' }}
           </span>
         </div>
-        <p class="mt-6 text-xs text-gray-500 font-mono border-t pt-4">
+
+        <p class="mt-6 text-xs text-zone-text opacity-60 font-mono border-t border-gray-200 dark:border-gray-700 pt-4 transition-colors">
           W ZONIE OD: <br>
-          <span class="font-bold text-gray-700">{{ user.created_at | date:'dd.MM.yyyy, HH:mm' }}</span>
+          <span class="font-bold opacity-100">{{ user.created_at | date:'dd.MM.yyyy, HH:mm' }}</span>
         </p>
       </div>
     </div>
 
     <div class="md:col-span-2 space-y-8">
-      <div class="bg-white shadow-lg border-t-4 border-zone-dark p-6 md:p-8">
-        <h3 class="text-xl font-bold text-zone-dark mb-6 font-mono uppercase tracking-wider border-b-2 border-gray-200 pb-3 flex items-center">
+
+      <div class="bg-zone-panel shadow-lg border-t-4 border-zone-dark dark:border-gray-500 p-6 md:p-8 transition-colors duration-300">
+        <h3 class="text-xl font-bold text-zone-text mb-6 font-mono uppercase tracking-wider border-b-2 border-gray-200 dark:border-gray-700 pb-3 flex items-center transition-colors">
           <span class="text-zone-green mr-2">///</span> Dane Personalne
         </h3>
 
         <form (ngSubmit)="onSubmit()" class="space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label class="block mb-2 font-bold text-sm font-mono text-gray-700 uppercase">Kryptonim / Nazwa</label>
+              <label class="block mb-2 font-bold text-sm font-mono text-zone-text opacity-80 uppercase">Kryptonim / Nazwa</label>
               <input [(ngModel)]="user.name" name="name" type="text" required
-                     class="w-full bg-gray-50 border-2 border-gray-300 p-3 focus:border-zone-green focus:bg-white outline-none font-mono font-bold text-zone-dark transition-colors">
+                     class="w-full bg-gray-50 dark:bg-white/5 border-2 border-gray-300 dark:border-gray-600 p-3 focus:border-zone-green outline-none font-mono font-bold text-zone-text transition-colors">
             </div>
             <div>
-              <label class="block mb-2 font-bold text-sm font-mono text-gray-700 uppercase">Kanał Komunikacji (Email)</label>
+              <label class="block mb-2 font-bold text-sm font-mono text-zone-text opacity-80 uppercase">Kanał Komunikacji (Email)</label>
               <input [(ngModel)]="user.email" name="email" type="email" required
-                     class="w-full bg-gray-50 border-2 border-gray-300 p-3 focus:border-zone-green focus:bg-white outline-none font-mono transition-colors">
+                     class="w-full bg-gray-50 dark:bg-white/5 border-2 border-gray-300 dark:border-gray-600 p-3 focus:border-zone-green outline-none font-mono text-zone-text transition-colors">
             </div>
           </div>
 
@@ -58,30 +63,30 @@
             <span class="mr-2">⚠️</span> Wybrano nowy plik awatara. Zapisz zmiany, aby go przesłać.
           </div>
 
-          <div class="flex justify-end pt-4 border-t border-gray-100 mt-6">
-            <button type="submit" class="bg-zone-green text-black px-8 py-4 font-bold uppercase hover:bg-green-500 transition shadow-md border-b-4 border-green-700 active:border-0 active:translate-y-1 relative group overflow-hidden">
+          <div class="flex justify-end pt-4 border-t border-gray-100 dark:border-gray-700 mt-6">
+            <button type="submit" class="bg-zone-green text-black px-8 py-4 font-bold uppercase hover:bg-green-500 transition shadow-md border-b-4 border-green-700 active:border-0 active:translate-y-1 relative group overflow-hidden cursor-pointer">
               <span class="relative z-10">Edytuj dane profilu</span>
             </button>
           </div>
         </form>
       </div>
 
-      <div class="bg-white shadow-lg border-t-4 border-zone-green p-6 md:p-8 relative overflow-hidden">
-        <h3 class="text-xl font-bold text-zone-dark mb-6 font-mono uppercase tracking-wider border-b-2 border-gray-200 pb-3 flex items-center">
+      <div class="bg-zone-panel shadow-lg border-t-4 border-zone-green p-6 md:p-8 relative overflow-hidden transition-colors duration-300">
+        <h3 class="text-xl font-bold text-zone-text mb-6 font-mono uppercase tracking-wider border-b-2 border-gray-200 dark:border-gray-700 pb-3 flex items-center transition-colors">
           <span class="text-zone-green mr-2">///</span> Strefa Bezpieczeństwa
         </h3>
 
         <div class="space-y-4 font-mono text-sm">
 
-          <div class="p-4 bg-gray-50 border-l-4 flex flex-col md:flex-row justify-between items-center gap-4 transition-all"
+          <div class="p-4 bg-gray-50 dark:bg-white/5 border-l-4 flex flex-col md:flex-row justify-between items-center gap-4 transition-all"
                [ngClass]="user.two_factor_enabled ? 'border-zone-green' : 'border-red-500'">
-            <div class="flex items-center">
+            <div class="flex items-center text-zone-text">
               <span class="mr-3 text-xl">{{ user.two_factor_enabled ? '🔒' : '🔓' }}</span>
               <div>
-                <p class="font-bold uppercase text-zone-dark">Uwierzytelnianie dwuskładnikowe (2FA)</p>
-                <p class="text-[10px] text-gray-500 uppercase tracking-tighter">
+                <p class="font-bold uppercase">Uwierzytelnianie dwuskładnikowe (2FA)</p>
+                <p class="text-[10px] opacity-70 uppercase tracking-tighter">
                   Status:
-                  <span [class.text-zone-green]="user.two_factor_enabled" [class.text-red-600]="!user.two_factor_enabled">
+                  <span [class.text-zone-green]="user.two_factor_enabled" [class.text-red-600]="!user.two_factor_enabled" [class.dark:text-red-400]="!user.two_factor_enabled">
                     {{ user.two_factor_enabled ? 'Aktywne' : 'Nieaktywne' }}
                   </span>
                 </p>
@@ -89,19 +94,19 @@
             </div>
 
             <button *ngIf="!user.two_factor_enabled && !showSetup" (click)="start2FASetup()"
-                    class="bg-zone-dark text-zone-green px-4 py-2 text-xs font-bold uppercase border border-zone-green hover:bg-zone-green hover:text-black transition duration-300">
+                    class="bg-zone-dark dark:bg-gray-700 text-zone-green px-4 py-2 text-xs font-bold uppercase border border-zone-green hover:bg-zone-green hover:text-black transition duration-300 cursor-pointer">
               Aktywuj 2FA
             </button>
 
             <button *ngIf="user.two_factor_enabled && !showDisable" (click)="initDisable2FA()"
-                    class="bg-red-50 text-red-700 px-4 py-2 text-xs font-bold uppercase border border-red-300 hover:bg-red-600 hover:text-white transition duration-300">
+                    class="bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 px-4 py-2 text-xs font-bold uppercase border border-red-300 dark:border-red-800 hover:bg-red-600 hover:text-white transition duration-300 cursor-pointer">
               Wyłącz zabezpieczenie
             </button>
           </div>
 
-          <div *ngIf="showSetup" class="mt-6 p-6 border-2 border-dashed border-zone-green bg-green-50/50 animate-fade-in">
+          <div *ngIf="showSetup" class="mt-6 p-6 border-2 border-dashed border-zone-green bg-green-50/50 dark:bg-green-900/10 animate-fade-in">
             <div class="flex flex-col items-center text-center">
-              <p class="font-bold text-zone-dark mb-4 uppercase tracking-widest text-xs">
+              <p class="font-bold text-zone-text mb-4 uppercase tracking-widest text-xs">
                 Szyfrowanie zakończone. Zeskanuj kod w aplikacji Authenticator:
               </p>
 
@@ -110,51 +115,52 @@
               </div>
 
               <div class="text-left max-w-md mx-auto space-y-4 w-full">
-                <p class="text-[10px] text-gray-600 font-mono leading-relaxed border-b pb-2 text-center">
+                <p class="text-[10px] text-zone-text opacity-70 font-mono leading-relaxed border-b border-gray-300 dark:border-gray-600 pb-2 text-center">
                   <span class="text-zone-green font-bold">INSTRUKCJA:</span> Zeskanuj kod, a następnie przepisz 6 cyfr poniżej.
                 </p>
+
                 <div class="bg-white p-2 border-l-4 border-zone-dark shadow-sm text-center">
                   <p class="text-[9px] text-gray-400 uppercase font-bold mb-1">Sekret (gdyby kamera zawiodła):</p>
                   <code class="text-sm font-bold text-zone-dark tracking-[0.2em] break-all">{{ tempSecret }}</code>
                 </div>
 
                 <div class="mt-4">
-                  <label class="block mb-2 font-bold text-xs uppercase">Kod weryfikacyjny z aplikacji:</label>
+                  <label class="block mb-2 font-bold text-xs uppercase text-zone-text">Kod weryfikacyjny z aplikacji:</label>
                   <div class="flex gap-2">
                     <input type="text" [(ngModel)]="verificationCode" placeholder="000000" maxlength="6"
-                           class="flex-1 bg-white border-2 border-gray-300 p-2 text-center font-bold text-xl tracking-[0.5em] focus:border-zone-green outline-none">
-                    <button (click)="confirm2FA()" class="bg-zone-green text-black px-4 font-bold uppercase border-2 border-black hover:bg-green-500">
+                           class="flex-1 bg-white border-2 border-gray-300 p-2 text-center font-bold text-xl tracking-[0.5em] focus:border-zone-green outline-none text-black">
+                    <button (click)="confirm2FA()" class="bg-zone-green text-black px-4 font-bold uppercase border-2 border-black hover:bg-green-500 cursor-pointer">
                       Zatwierdź
                     </button>
                   </div>
                 </div>
               </div>
 
-              <button (click)="cancel2FA()" class="mt-6 text-[10px] text-gray-400 uppercase underline hover:text-zone-dark transition">
+              <button (click)="cancel2FA()" class="mt-6 text-[10px] text-gray-400 uppercase underline hover:text-zone-text transition cursor-pointer">
                 Anuluj konfigurację
               </button>
             </div>
           </div>
 
-          <div *ngIf="showDisable" class="mt-6 p-6 border-2 border-dashed border-red-300 bg-red-50/50 animate-fade-in">
+          <div *ngIf="showDisable" class="mt-6 p-6 border-2 border-dashed border-red-300 dark:border-red-800 bg-red-50/50 dark:bg-red-900/10 animate-fade-in">
             <div class="max-w-md mx-auto">
-              <p class="font-bold text-red-800 mb-4 uppercase tracking-widest text-xs text-center">
+              <p class="font-bold text-red-800 dark:text-red-400 mb-4 uppercase tracking-widest text-xs text-center">
                 Potwierdź tożsamość, aby wyłączyć 2FA
               </p>
 
               <div class="mt-4">
-                <label class="block mb-2 font-bold text-xs uppercase text-gray-700">Twoje Hasło:</label>
+                <label class="block mb-2 font-bold text-xs uppercase text-zone-text">Twoje Hasło:</label>
                 <div class="flex gap-2">
                   <input type="password" [(ngModel)]="disablePassword" placeholder="Wpisz hasło..."
-                         class="flex-1 bg-white border-2 border-red-200 p-2 focus:border-red-500 outline-none">
-                  <button (click)="performDisable2FA()" class="bg-red-600 text-white px-4 font-bold uppercase border-2 border-red-800 hover:bg-red-700">
+                         class="flex-1 bg-white dark:bg-gray-800 border-2 border-red-200 dark:border-red-700 p-2 focus:border-red-500 outline-none text-zone-text">
+                  <button (click)="performDisable2FA()" class="bg-red-600 text-white px-4 font-bold uppercase border-2 border-red-800 hover:bg-red-700 cursor-pointer">
                     Wyłącz
                   </button>
                 </div>
               </div>
 
               <div class="text-center mt-4">
-                <button (click)="cancel2FA()" class="text-[10px] text-gray-400 uppercase underline hover:text-zone-dark transition">
+                <button (click)="cancel2FA()" class="text-[10px] text-gray-400 uppercase underline hover:text-zone-text transition cursor-pointer">
                   Anuluj
                 </button>
               </div>

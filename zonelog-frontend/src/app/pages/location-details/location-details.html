@@ -1,77 +1,80 @@
-<div class="min-h-screen bg-gray-100 p-6 md:p-12" *ngIf="location">
-  <div class="max-w-6xl mx-auto bg-white shadow-xl rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-2">
-    
-    <div class="p-8 lg:p-12 bg-white">
-      <h2 class="text-4xl font-bold uppercase text-zone-dark mb-6 break-words tracking-tight">
+<div class="min-h-screen bg-zone-gray p-6 md:p-12 transition-colors duration-300" *ngIf="location">
+
+  <div class="max-w-6xl mx-auto bg-zone-panel shadow-xl rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-2 transition-colors duration-300">
+
+    <div class="p-8 lg:p-12 bg-zone-panel transition-colors">
+      <h2 class="text-4xl font-bold uppercase text-zone-text mb-6 break-words tracking-tight transition-colors">
         {{ location.name }}
       </h2>
-      
-      <div class="mb-8 relative group border-4 border-gray-100 shadow-sm rounded-sm overflow-hidden">
-        <img *ngIf="location.image_path" 
-             [src]="'http://127.0.0.1:8000/storage/' + location.image_path" 
+
+      <div class="mb-8 relative group border-4 border-gray-100 dark:border-gray-700 shadow-sm rounded-sm overflow-hidden transition-colors">
+        <img *ngIf="location.image_path"
+             [src]="'http://127.0.0.1:8000/storage/' + location.image_path"
              class="w-full h-80 object-cover transform group-hover:scale-105 transition duration-500">
-        
-        <div *ngIf="!location.image_path" class="w-full h-80 bg-gray-200 flex items-center justify-center">
+
+        <div *ngIf="!location.image_path" class="w-full h-80 bg-gray-200 dark:bg-white/5 flex items-center justify-center transition-colors">
              <span class="text-gray-400 font-mono">Brak zdjęcia</span>
         </div>
       </div>
 
-      <div class="prose max-w-none font-mono text-gray-600 text-sm leading-relaxed">
-        <h4 class="font-bold text-gray-900 uppercase mb-2">Opis obiektu:</h4>
-        <p>{{ location.description }}</p>
+      <div class="prose max-w-none font-mono text-sm leading-relaxed">
+        <h4 class="font-bold text-zone-text uppercase mb-2 transition-colors">Opis obiektu:</h4>
+        <p class="text-zone-text opacity-80 transition-colors">{{ location.description }}</p>
       </div>
-      
+
       <div class="mt-6 flex items-center">
-        <span class="text-xs font-bold uppercase mr-2 text-gray-500">Status:</span>
-        <span class="px-3 py-1 text-xs font-bold uppercase border rounded-full"
-              [ngClass]="location.status === 'free' ? 'bg-green-100 text-green-800 border-green-300' : 'bg-gray-100 text-gray-600 border-gray-300'">
+        <span class="text-xs font-bold uppercase mr-2 text-zone-text opacity-60">Status:</span>
+        <span class="px-3 py-1 text-xs font-bold uppercase border rounded-full transition-colors"
+              [ngClass]="location.status === 'free'
+                ? 'bg-green-100 text-green-800 border-green-300 dark:bg-green-900/30 dark:text-green-200 dark:border-green-700'
+                : 'bg-gray-100 text-gray-600 border-gray-300 dark:bg-white/10 dark:text-gray-300 dark:border-gray-600'">
           {{ location.status }}
         </span>
       </div>
     </div>
 
-    <div class="p-8 lg:p-12 bg-gray-50 border-l border-gray-200 flex flex-col justify-center">
-      
-      <div class="mb-8 border-b border-gray-200 pb-4">
-        <h3 class="text-2xl font-bold uppercase tracking-wider text-zone-dark flex items-center mb-2">
+    <div class="p-8 lg:p-12 bg-gray-50 dark:bg-white/5 border-l border-zone-border flex flex-col justify-center transition-colors duration-300">
+
+      <div class="mb-8 border-b border-zone-border pb-4 transition-colors">
+        <h3 class="text-2xl font-bold uppercase tracking-wider text-zone-text flex items-center mb-2 transition-colors">
           <span class="text-zone-green mr-3 text-3xl">///</span> Rezerwacja
         </h3>
-        <p class="text-xs text-gray-500 font-mono ml-8">Wybierz termin, aby zarezerwować ten obiekt.</p>
+        <p class="text-xs text-zone-text opacity-60 font-mono ml-8 transition-colors">Wybierz termin, aby zarezerwować ten obiekt.</p>
       </div>
 
       <form (ngSubmit)="submitReservation()" class="space-y-6 font-mono">
-        
+
         <div>
-          <label class="block text-xs font-bold uppercase mb-2 text-gray-700">Data rozpoczęcia</label>
-          <input type="date" [(ngModel)]="startDate" name="startDate" 
+          <label class="block text-xs font-bold uppercase mb-2 text-zone-text opacity-80 transition-colors">Data rozpoczęcia</label>
+          <input type="date" [(ngModel)]="startDate" name="startDate"
                  [min]="minDate" (change)="calculateDuration()" required
-                 class="w-full p-4 border-2 border-gray-300 bg-white focus:border-zone-green focus:ring-0 outline-none transition-colors rounded-sm shadow-sm">
+                 class="w-full p-4 border-2 border-zone-border bg-white dark:bg-black/20 text-zone-text focus:border-zone-green focus:ring-0 outline-none transition-colors rounded-sm shadow-sm dark:[color-scheme:dark]">
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase mb-2 text-gray-700">Data zakończenia</label>
-          <input type="date" [(ngModel)]="endDate" name="endDate" 
+          <label class="block text-xs font-bold uppercase mb-2 text-zone-text opacity-80 transition-colors">Data zakończenia</label>
+          <input type="date" [(ngModel)]="endDate" name="endDate"
                  [min]="startDate || minDate" (change)="calculateDuration()" required
-                 class="w-full p-4 border-2 border-gray-300 bg-white focus:border-zone-green focus:ring-0 outline-none transition-colors rounded-sm shadow-sm">
+                 class="w-full p-4 border-2 border-zone-border bg-white dark:bg-black/20 text-zone-text focus:border-zone-green focus:ring-0 outline-none transition-colors rounded-sm shadow-sm dark:[color-scheme:dark]">
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase mb-2 text-gray-700">Dodatkowe uwagi (opcjonalne)</label>
+          <label class="block text-xs font-bold uppercase mb-2 text-zone-text opacity-80 transition-colors">Dodatkowe uwagi (opcjonalne)</label>
           <textarea [(ngModel)]="notes" name="notes" rows="3"
                     placeholder="Np. cel wizyty..."
-                    class="w-full p-4 border-2 border-gray-300 bg-white focus:border-zone-green focus:ring-0 outline-none transition-colors resize-none rounded-sm shadow-sm"></textarea>
+                    class="w-full p-4 border-2 border-zone-border bg-white dark:bg-black/20 text-zone-text focus:border-zone-green focus:ring-0 outline-none transition-colors resize-none rounded-sm shadow-sm placeholder:text-gray-400"></textarea>
         </div>
 
-        <div class="p-4 bg-white border-l-4 border-zone-dark shadow-sm transition-all duration-300" 
+        <div class="p-4 bg-white dark:bg-white/5 border-l-4 border-zone-dark dark:border-gray-500 shadow-sm transition-all duration-300"
              *ngIf="durationDays > 0">
           <div class="flex justify-between items-center">
-            <span class="text-xs uppercase font-bold text-gray-500">Całkowity czas:</span>
-            <span class="text-2xl font-bold text-zone-dark">{{ durationDays }} <span class="text-sm font-normal text-gray-400">dni</span></span>
+            <span class="text-xs uppercase font-bold text-zone-text opacity-60 transition-colors">Całkowity czas:</span>
+            <span class="text-2xl font-bold text-zone-text transition-colors">{{ durationDays }} <span class="text-sm font-normal text-gray-400">dni</span></span>
           </div>
         </div>
 
         <button type="submit" [disabled]="durationDays <= 0"
-                class="w-full bg-zone-dark text-white py-4 font-bold uppercase hover:bg-black transition-all shadow-md border-b-4 border-zone-green active:border-0 active:translate-y-1 active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed mt-4">
+                class="w-full bg-zone-dark text-white dark:bg-black dark:border dark:border-zone-green py-4 font-bold uppercase hover:bg-black hover:text-white transition-all shadow-md border-b-4 border-zone-green active:border-0 active:translate-y-1 active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed mt-4 cursor-pointer">
           Potwierdź rezerwację
         </button>
 

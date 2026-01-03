@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterOutlet, RouterLink, Router } from '@angular/router';
-import { AuthService } from './services/auth';
 import { CommonModule } from '@angular/common';
 
+import { AuthService } from './services/auth';
 import { SpinnerComponent } from './components/spinner/spinner.component';
+import { ThemeService } from './services/theme.service'; // <--- 1. Importujemy serwis
 
 @Component({
   selector: 'app-root',
@@ -15,7 +16,11 @@ import { SpinnerComponent } from './components/spinner/spinner.component';
 export class AppComponent {
   title = 'ZoneLog';
 
-  constructor(public authService: AuthService, private router: Router) {}
+  constructor(
+    public authService: AuthService,
+    private router: Router,
+    public themeService: ThemeService // <--- 2. Wstrzykujemy go tutaj. To uruchamia logikę motywu.
+  ) {}
 
   get user() {
     return this.authService.getUser();
