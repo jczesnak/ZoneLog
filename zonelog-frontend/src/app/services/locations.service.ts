@@ -66,4 +66,7 @@ export class LocationsService {
 
     return this.http.get(url);
   }
+  createReservation(data: any): Observable<any> {
+  return this.http.post(`${this.apiUrl}/reservations`, data);
+  }
 }
