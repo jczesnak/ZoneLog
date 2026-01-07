@@ -1,0 +1,227 @@
+<div class="space-y-6 bg-zone-gray min-h-screen p-6">
+  <div class="bg-zone-panel border border-zone-border p-6 shadow-lg transition-colors duration-300">
+
+    <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b-4 border-zone-green pb-4">
+      <div>
+        <h2 class="text-2xl font-bold uppercase tracking-widest text-zone-text transition-colors">
+          Rejestr Sprzętu (ADMIN)
+        </h2>
+        <p class="text-xs font-mono text-zone-text opacity-60 mt-1 transition-colors">
+          BAZA EKWIPUNKU: {{ total }} REKORDÓW
+        </p>
+      </div>
+
+      <div class="flex mt-4 md:mt-0 w-full md:w-auto gap-2">
+        <button (click)="openAddModal()"
+                class="bg-zone-green text-black px-4 py-2 text-sm uppercase font-bold transition hover:bg-green-400 flex items-center gap-2 mr-4 border border-green-600 shadow-sm cursor-pointer">
+          <span>➕</span> Dodaj
+        </button>
+
+        <input
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="onSearch()"
+          type="text"
+          placeholder="SZUKAJ SPRZĘTU..."
+          class="flex-grow p-2 border border-zone-border bg-gray-50 dark:bg-white/5 focus:bg-white dark:focus:bg-black/40 text-zone-text text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-zone-green w-full md:w-64 transition-colors"
+        >
+
+        <button (click)="onSearch()" class="bg-zone-dark text-white px-6 py-2 text-sm hover:bg-gray-800 uppercase font-bold transition border-b-2 border-zone-green hover:border-zone-green-dark shadow-sm cursor-pointer">
+          Szukaj
+        </button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse border border-zone-border transition-colors">
+        <thead>
+          <tr class="bg-gray-100 dark:bg-white/5 text-zone-text uppercase text-xs font-bold font-mono select-none transition-colors">
+
+            <th (click)="onSort('id')" class="p-3 border border-zone-border cursor-pointer hover:bg-gray-200 dark:hover:bg-white/10 transition">
+              ID <span class="text-zone-green">{{ getSortIcon('id') }}</span>
+            </th>
+
+            <th class="p-3 border border-zone-border">Obraz</th>
+
+            <th (click)="onSort('name')" class="p-3 border border-zone-border cursor-pointer hover:bg-gray-200 dark:hover:bg-white/10 transition">
+              Nazwa / Waga <span class="text-zone-green">{{ getSortIcon('name') }}</span>
+            </th>
+
+            <th (click)="onSort('status')" class="p-3 border border-zone-border cursor-pointer hover:bg-gray-200 dark:hover:bg-white/10 transition">
+              Status <span class="text-zone-green">{{ getSortIcon('status') }}</span>
+            </th>
+
+            <th class="p-3 border border-zone-border text-center">Akcje</th>
+          </tr>
+        </thead>
+
+        <tbody class="text-sm font-mono text-zone-text transition-colors">
+          <tr *ngFor="let item of equipmentList"
+              class="hover:bg-green-50 dark:hover:bg-white/5 transition border-b border-zone-border">
+
+            <td class="p-3 border border-zone-border opacity-70">#{{ item.id }}</td>
+
+            <td class="p-3 border border-zone-border">
+              <div *ngIf="item.image_path; else noImg"
+                   class="w-12 h-12 border border-zone-border bg-gray-200 p-1 cursor-zoom-in hover:scale-105 transition"
+                   (click)="openImage(item.image_path)">
+                <img [src]="'http://127.0.0.1:8000/storage/' + item.image_path"
+                     class="w-full h-full object-cover">
+              </div>
+              <ng-template #noImg>
+                <div class="w-12 h-12 bg-gray-100 flex items-center justify-center text-[10px] opacity-40 border border-zone-border">
+                  BRAK
+                </div>
+              </ng-template>
+            </td>
+
+            <td class="p-3 border border-zone-border">
+              <div class="font-bold uppercase">{{ item.name }}</div>
+              <div class="text-xs opacity-60">
+                {{ item.weight_kg ? item.weight_kg + ' kg' : '---' }}
+              </div>
+              <div class="text-xs opacity-40 truncate w-32 mt-1">
+                {{ item.description }}
+              </div>
+            </td>
+
+            <td class="p-3 border border-zone-border">
+              <span
+                [ngClass]="{
+                  'bg-green-200 text-green-900 border-green-300': item.status === 'available',
+                  'bg-orange-200 text-orange-900 border-orange-300': item.status === 'maintenance',
+                  'bg-blue-200 text-blue-900 border-blue-300': item.status === 'rented'
+                }"
+                class="px-2 py-1 rounded-sm text-xs font-bold uppercase border tracking-wide">
+                {{ item.status === 'available' ? 'DOSTĘPNY' : (item.status === 'maintenance' ? 'SERWIS' : 'WYPOŻYCZONY') }}
+              </span>
+            </td>
+
+            <td class="p-3 border border-zone-border text-center space-x-1">
+              <button *ngIf="item.status === 'maintenance'"
+                      (click)="changeStatus(item.id, 'available')"
+                      class="text-green-600 hover:text-white hover:bg-green-600 px-2 py-1 text-xs border border-transparent hover:border-green-800 rounded-sm uppercase font-bold transition">
+                ✅ OK
+              </button>
+
+              <button *ngIf="item.status === 'available'"
+                      (click)="changeStatus(item.id, 'maintenance')"
+                      class="text-orange-600 hover:text-white hover:bg-orange-500 px-2 py-1 text-xs border border-transparent hover:border-orange-700 rounded-sm uppercase font-bold transition">
+                🔧 Serwis
+              </button>
+
+              <button (click)="openEditModal(item)"
+                      class="text-blue-600 hover:text-white hover:bg-blue-600 px-2 py-1 text-xs border border-transparent hover:border-blue-800 rounded-sm uppercase font-bold transition">
+                EDYTUJ
+              </button>
+
+              <button (click)="deleteEquipment(item.id)"
+                      class="text-red-600 hover:text-white hover:bg-red-600 px-2 py-1 text-xs border border-transparent hover:border-red-800 rounded-sm uppercase font-bold transition">
+                USUŃ
+              </button>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="equipmentList.length === 0">
+            <td colspan="5" class="p-8 text-center text-zone-text opacity-50 font-mono italic border border-zone-border">
+              BRAK DANYCH. ZMIEŃ KRYTERIA WYSZUKIWANIA LUB DODAJ SPRZĘT.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="lastPage > 1" class="flex justify-between items-center mt-6 pt-4 border-t border-zone-border font-mono text-xs transition-colors">
+      <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1"
+              class="px-4 py-2 border border-zone-border text-zone-text hover:bg-gray-200 dark:hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed uppercase bg-gray-50 dark:bg-white/5 transition-colors cursor-pointer">
+        &laquo; Poprzednia
+      </button>
+
+      <span class="text-zone-text font-bold">STRONA {{ currentPage }} Z {{ lastPage }}</span>
+
+      <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === lastPage"
+              class="px-4 py-2 border border-zone-border text-zone-text hover:bg-gray-200 dark:hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed uppercase bg-gray-50 dark:bg-white/5 transition-colors cursor-pointer">
+        Następna &raquo;
+      </button>
+    </div>
+
+  </div>
+
+  <div *ngIf="showAddModal"
+       class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+
+    <div class="bg-zone-panel border-2 border-zone-green shadow-2xl w-full max-w-md p-6 relative">
+      <h3 class="text-xl font-bold font-mono text-zone-text mb-4 border-b border-zone-border pb-2">
+        {{ isEditing ? 'EDYTUJ SPRZĘT' : 'DODAJ NOWY SPRZĘT' }}
+      </h3>
+
+      <div class="space-y-4 font-mono">
+        <div>
+          <label class="block text-sm text-zone-text mb-1">Nazwa</label>
+          <input type="text" [(ngModel)]="newItem.name"
+                 class="w-full bg-zone-gray border border-zone-border p-2 text-zone-text focus:border-zone-green outline-none">
+        </div>
+        <div>
+          <label class="block text-sm text-zone-text mb-1">Waga (kg)</label>
+          <input type="number" [(ngModel)]="newItem.weight_kg"
+                 class="w-full bg-zone-gray border border-zone-border p-2 text-zone-text focus:border-zone-green outline-none">
+        </div>
+        <div>
+          <label class="block text-sm text-zone-text mb-1">Opis</label>
+          <textarea [(ngModel)]="newItem.description" rows="3"
+                    class="w-full bg-zone-gray border border-zone-border p-2 text-zone-text focus:border-zone-green outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm text-zone-text mb-2">
+             {{ isEditing ? 'Zarządzanie zdjęciem' : 'Zdjęcie (opcjonalnie)' }}
+          </label>
+          <div *ngIf="isEditing && currentEditingImagePath && !removeImagePending"
+               class="flex items-center gap-4 mb-3 bg-zone-gray p-2 border border-zone-border">
+            <img [src]="'http://127.0.0.1:8000/storage/' + currentEditingImagePath"
+                 class="w-16 h-16 object-cover border border-gray-600">
+            <div>
+               <p class="text-xs text-gray-400 mb-1">Obecne zdjęcie</p>
+               <button (click)="markImageForRemoval()"
+                       class="text-xs bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700 uppercase">
+                 Usuń to zdjęcie ❌
+               </button>
+            </div>
+          </div>
+          <div *ngIf="removeImagePending"
+               class="bg-red-900/30 border border-red-500 text-red-200 p-2 mb-3 text-xs flex justify-between items-center">
+             <span>Zdjęcie zostanie usunięte po zapisaniu.</span>
+             <button (click)="cancelImageRemoval()" class="underline hover:text-white">Cofnij</button>
+          </div>
+          <input *ngIf="!removeImagePending"
+                 type="file" (change)="onFileSelected($event)"
+                 class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-zone-green file:text-black hover:file:bg-green-400 cursor-pointer">
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 mt-6 pt-4 border-t border-zone-border">
+        <button (click)="closeAddModal()"
+                class="px-4 py-2 border border-zone-border text-zone-text hover:bg-gray-700 uppercase text-sm font-bold transition">
+          Anuluj
+        </button>
+        <button (click)="saveItem()"
+                class="px-4 py-2 bg-zone-green text-black border border-green-600 hover:bg-green-400 uppercase text-sm font-bold transition">
+          {{ isEditing ? 'Zapisz' : 'Dodaj' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div *ngIf="selectedImage"
+       (click)="closeImage()"
+       class="fixed inset-0 bg-black/95 z-50 flex items-center justify-center cursor-pointer p-4">
+    <img [src]="selectedImage"
+         (click)="$event.stopPropagation()"
+         class="max-w-full max-h-screen border-2 border-zone-green shadow-2xl">
+    <button
+      (click)="closeImage()"
+      class="absolute top-5 right-5 text-white text-4xl hover:text-zone-green transition">
+      &times;
+    </button>
+  </div>
+</div>
