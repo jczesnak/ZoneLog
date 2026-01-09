@@ -6,6 +6,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ReservationController;
+use App\Http\Controllers\EquipmentController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -19,7 +20,7 @@ Route::middleware('auth:api')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/profile', [AuthController::class, 'updateProfile']);
-    
+
     // Rezerwacje
     Route::post('/reservations', [ReservationController::class, 'store']);
 
@@ -39,10 +40,21 @@ Route::middleware('auth:api')->group(function () {
 
     // Dla admina
     Route::middleware('is_admin')->group(function () {
+        // Użytkownicy
         Route::get('/users', [UserController::class, 'index']);
         Route::delete('/users/{id}', [UserController::class, 'destroy']);
         Route::put('/users/{id}', [UserController::class, 'update']);
+
+        // Statusy Lokacji
         Route::patch('/locations/{id}/status', [LocationController::class, 'changeStatus']);
+
+        // --- CRUD SPRZĘTU (EQUIPMENT) ---
+        Route::get('/equipment', [EquipmentController::class, 'index']);
+        Route::get('/equipment/{id}', [EquipmentController::class, 'show']);
+        Route::post('/equipment', [EquipmentController::class, 'store']);
+        Route::post('/equipment/{id}', [EquipmentController::class, 'update']); // POST zamiast PUT dla zdjęć
+        Route::delete('/equipment/{id}', [EquipmentController::class, 'destroy']);
+        Route::patch('/equipment/{id}/status', [EquipmentController::class, 'changeStatus']);
     });
 
 });
