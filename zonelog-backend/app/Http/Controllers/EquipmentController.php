@@ -8,12 +8,10 @@ use Illuminate\Support\Facades\Storage;
 
 class EquipmentController extends Controller
 {
-    // POBIERZ WSZYSTKIE (Dla Admina)
     public function index(Request $request)
         {
             $query = Equipment::query();
 
-            // 1. Wyszukiwanie (Search)
             if ($request->has('search') && $request->search != '') {
                 $search = $request->search;
                 $query->where(function($q) use ($search) {
@@ -21,9 +19,8 @@ class EquipmentController extends Controller
                       ->orWhere('description', 'like', "%{$search}%");
                 });
             }
-            // 2. Sortowanie
-            $sortColumn = $request->get('sort_by', 'created_at'); // domyślnie data
-            $sortDirection = $request->get('sort_dir', 'desc');   // domyślnie malejąco
+            $sortColumn = $request->get('sort_by', 'created_at'); // domyślnie jest data
+            $sortDirection = $request->get('sort_dir', 'desc');   // domyślnie jest malejąco
 
             // Zabezpieczenie przed sortowaniem po nieistniejących kolumnach
             $allowedSorts = ['id', 'name', 'weight_kg', 'status', 'created_at'];
@@ -33,7 +30,7 @@ class EquipmentController extends Controller
                 $query->orderBy('created_at', 'desc');
             }
 
-            // 3. Paginacja (np. 10 na stronę - tak jak w Userach)
+            // Paginacja tak jak w uzytkownikachgh
             $equipment = $query->paginate(10);
 
             return response()->json($equipment);
@@ -69,15 +66,13 @@ class EquipmentController extends Controller
         ], 201);
     }
 
-    // POBIERZ POJEDYNCZY (Do edycji)
     public function show($id)
     {
         $equipment = Equipment::findOrFail($id);
         return response()->json(['status' => 'success', 'data' => $equipment]);
     }
 
-    // AKTUALIZUJ
-public function update(Request $request, $id)
+    public function update(Request $request, $id)
     {
         $equipment = Equipment::findOrFail($id);
 

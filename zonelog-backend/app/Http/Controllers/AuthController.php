@@ -7,7 +7,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Cache; // Ważne: do tymczasowego przechowywania sekretu
+use Illuminate\Support\Facades\Cache;
 use OTPHP\TOTP;
 use BaconQrCode\Renderer\ImageRenderer;
 use BaconQrCode\Renderer\Image\SvgImageBackEnd;
@@ -97,7 +97,6 @@ class AuthController extends Controller
         ]);
     }
 
-    // KROK 1: Generowanie sekretu i obrazka QR (bez zapisu w bazie usera)
     public function generate2FA(Request $request)
     {
         try {
@@ -110,11 +109,9 @@ class AuthController extends Controller
 
             $secret = $otp->getSecret();
 
-            // Zapisz sekret w Cache na 10 minut.
             // Nie zapisujemy od razu w DB, żeby nie zablokować konta, jeśli user nie dokończy konfiguracji.
             Cache::put('2fa_temp_' . $user->id, $secret, 600);
 
-            // Generowanie obrazka SVG za pomocą BaconQrCode
             $renderer = new ImageRenderer(
                 new RendererStyle(200),
                 new SvgImageBackEnd()
@@ -122,13 +119,12 @@ class AuthController extends Controller
             $writer = new Writer($renderer);
             $qrCodeSvg = $writer->writeString($otp->getProvisioningUri());
 
-            // Konwersja SVG do Base64 Data URI
             $qrCodeUrl = 'data:image/svg+xml;base64,' . base64_encode($qrCodeSvg);
 
             return response()->json([
                 'status' => 'success',
-                'secret' => $secret, // Klucz tekstowy
-                'qr_code_url' => $qrCodeUrl // Gotowy obrazek do wyświetlenia w <img>
+                'secret' => $secret,
+                'qr_code_url' => $qrCodeUrl
             ]);
 
         } catch (\Exception $e) {
@@ -139,7 +135,6 @@ class AuthController extends Controller
         }
     }
 
-    // KROK 2: Weryfikacja kodu i włączenie 2FA na stałe
     public function enable2FA(Request $request)
     {
         $request->validate(['code' => 'required|string']);
@@ -166,7 +161,7 @@ class AuthController extends Controller
             return response()->json([
                 'status' => 'success',
                 'message' => '2FA zostało pomyślnie aktywowane.',
-                'user' => $user // Zwracamy zaktualizowanego usera
+                'user' => $user
             ]);
         }
 

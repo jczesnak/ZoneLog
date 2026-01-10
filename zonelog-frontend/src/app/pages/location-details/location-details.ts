@@ -10,7 +10,6 @@ import { AuthService } from '../../services/auth';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './location-details.html',
-  // styleUrl można pominąć, jeśli używamy tylko Tailwinda
 })
 export class LocationDetails implements OnInit {
   location: any = null;
@@ -27,7 +26,6 @@ export class LocationDetails implements OnInit {
   // Logi
   newLogContent: string = '';
 
-  // --- NOWE: ID loga, który ma otwarte menu (trzy kropki) ---
   activeMenuLogId: number | null = null;
 
   constructor(
@@ -80,12 +78,12 @@ export class LocationDetails implements OnInit {
     });
   }
 
-  // --- NOWE: Zarządzanie menu trzech kropek ---
+  // Menu z 3 kropkami do logów
   toggleMenu(logId: number) {
     if (this.activeMenuLogId === logId) {
-      this.activeMenuLogId = null; // Zamknij, jeśli kliknięto to samo
+      this.activeMenuLogId = null;
     } else {
-      this.activeMenuLogId = logId; // Otwórz dla danego ID
+      this.activeMenuLogId = logId;
     }
   }
 
@@ -101,7 +99,7 @@ export class LocationDetails implements OnInit {
       next: () => {
         // Usuń z widoku
         this.logs = this.logs.filter(log => log.id !== logId);
-        this.activeMenuLogId = null; // Zamknij menu
+        this.activeMenuLogId = null; // zamykanie menuy
       },
       error: () => alert('Błąd usuwania wpisu.')
     });

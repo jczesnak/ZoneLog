@@ -7,7 +7,7 @@ use App\Http\Controllers\LocationController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\EquipmentController;
-use App\Http\Controllers\LocationLogController; // <--- 1. NOWY IMPORT
+use App\Http\Controllers\LocationLogController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -25,11 +25,10 @@ Route::middleware('auth:api')->group(function () {
     // Rezerwacje
     Route::post('/reservations', [ReservationController::class, 'store']);
 
-    // --- OBSŁUGA 2FA ---
-    Route::post('/2fa/generate', [AuthController::class, 'generate2FA']); // Krok 1: Pobierz obrazek
-    Route::post('/2fa/enable', [AuthController::class, 'enable2FA']);     // Krok 2: Potwierdź kodem
-    Route::post('/2fa/disable', [AuthController::class, 'disable2FA']);   // Wyłącz (z hasłem)
-    // -------------------
+    // 2FA
+    Route::post('/2fa/generate', [AuthController::class, 'generate2FA']);
+    Route::post('/2fa/enable', [AuthController::class, 'enable2FA']);
+    Route::post('/2fa/disable', [AuthController::class, 'disable2FA']);
 
     // Lokacje
     Route::get('/locations', [LocationController::class, 'index']);
@@ -39,11 +38,10 @@ Route::middleware('auth:api')->group(function () {
     Route::post('/locations/{id}', [LocationController::class, 'update']);
     Route::delete('/locations/{id}', [LocationController::class, 'destroy']);
 
-    // --- 2. NOWE TRASY: Dziennik Wypraw (Logi) ---
+    // Dziennik Wypraw
     Route::get('/locations/{id}/logs', [LocationLogController::class, 'index']);
     Route::delete('/logs/{id}', [App\Http\Controllers\LocationLogController::class, 'destroy']);
     Route::post('/locations/{id}/logs', [LocationLogController::class, 'store']);
-    // ---------------------------------------------
 
     // Dla admina
     Route::middleware('is_admin')->group(function () {
@@ -55,11 +53,11 @@ Route::middleware('auth:api')->group(function () {
         // Statusy Lokacji
         Route::patch('/locations/{id}/status', [LocationController::class, 'changeStatus']);
 
-        // --- CRUD SPRZĘTU (EQUIPMENT) ---
+        // Sprzęt
         Route::get('/equipment', [EquipmentController::class, 'index']);
         Route::get('/equipment/{id}', [EquipmentController::class, 'show']);
         Route::post('/equipment', [EquipmentController::class, 'store']);
-        Route::post('/equipment/{id}', [EquipmentController::class, 'update']); // POST zamiast PUT dla zdjęć
+        Route::post('/equipment/{id}', [EquipmentController::class, 'update']);
         Route::delete('/equipment/{id}', [EquipmentController::class, 'destroy']);
         Route::patch('/equipment/{id}/status', [EquipmentController::class, 'changeStatus']);
     });

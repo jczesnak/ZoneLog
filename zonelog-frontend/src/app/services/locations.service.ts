@@ -68,7 +68,7 @@ export class LocationsService {
     return this.http.post(`${this.apiUrl}/locations/${id}/logs`, { content });
   }
 
-  // --- NOWE: Metoda usuwania logu ---
+  // usuwanie logu
   deleteLocationLog(logId: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/logs/${logId}`);
   }
