@@ -12,14 +12,12 @@ import { EquipmentService } from '../../services/equipment.service';
 export class AdminEquipmentComponent implements OnInit {
   equipmentList: any[] = [];
 
-  // --- ZMIENNE WZOROWANE NA ADMIN-USERS ---
   currentPage: number = 1;
   lastPage: number = 1;
   total: number = 0;
   searchTerm: string = '';
   sortBy: string = 'created_at';
   sortDir: string = 'desc';
-  // ----------------------------------------
 
   // Zmienne do modala
   showAddModal = false;
@@ -43,7 +41,7 @@ export class AdminEquipmentComponent implements OnInit {
     this.loadEquipment();
   }
 
-  // ZMIENIONE: Pobieranie z parametrami
+  // Pobieranie z parametrami
   loadEquipment() {
     this.equipmentService.getEquipment(this.currentPage, this.searchTerm, this.sortBy, this.sortDir).subscribe({
       next: (res: any) => {
@@ -56,7 +54,7 @@ export class AdminEquipmentComponent implements OnInit {
     });
   }
 
-  // --- LOGIKA WYSZUKIWANIA I SORTOWANIA (JAK W USERS) ---
+  // logika wyszukiwania i sortowania taka jaka jest w users
 
   onSearch() {
     this.currentPage = 1;
@@ -84,10 +82,6 @@ export class AdminEquipmentComponent implements OnInit {
       this.loadEquipment();
     }
   }
-
-  // -----------------------------------------------------
-
-  // --- OBSŁUGA MODALA (Bez zmian logicznych, ale odświeżanie używa loadEquipment) ---
 
   openAddModal() {
     this.isEditing = false;
@@ -162,7 +156,7 @@ export class AdminEquipmentComponent implements OnInit {
     if (this.isEditing && this.editingId) {
       this.equipmentService.updateEquipment(this.editingId, formData).subscribe({
         next: (res) => {
-          this.loadEquipment(); // Odśwież listę z serwera
+          this.loadEquipment();
           this.closeAddModal();
           alert('Zaktualizowano pomyślnie!');
         },
@@ -175,7 +169,7 @@ export class AdminEquipmentComponent implements OnInit {
     } else {
       this.equipmentService.createEquipment(formData).subscribe({
         next: (res) => {
-          this.loadEquipment(); // Odśwież listę z serwera
+          this.loadEquipment();
           this.closeAddModal();
           alert('Sprzęt dodany pomyślnie!');
         },
@@ -190,7 +184,6 @@ export class AdminEquipmentComponent implements OnInit {
   changeStatus(id: number, newStatus: string) {
     this.equipmentService.updateStatus(id, newStatus).subscribe({
       next: () => {
-        // Tu możemy zaktualizować lokalnie, bo sortowanie się raczej nie zmienia od statusu
         const item = this.equipmentList.find(e => e.id === id);
         if (item) item.status = newStatus;
       },
@@ -202,7 +195,7 @@ export class AdminEquipmentComponent implements OnInit {
     if(confirm('Usunąć ten sprzęt z bazy? Operacja jest nieodwracalna.')) {
       this.equipmentService.deleteEquipment(id).subscribe({
         next: () => {
-          this.loadEquipment(); // Odśwież listę, żeby zaktualizować paginację
+          this.loadEquipment();
         },
         error: (err) => alert('Błąd: ' + err.message)
       });

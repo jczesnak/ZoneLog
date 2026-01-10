@@ -9,7 +9,6 @@
     </p>
 
     <div class="grid grid-cols-1 md:grid-cols-10 gap-4 mt-4 pt-4 border-t border-zone-border transition-colors">
-
       <div class="md:col-span-6">
         <input type="text"
                [(ngModel)]="searchQuery"
@@ -39,7 +38,6 @@
   </div>
 
   <div *ngIf="!isLoading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
     <div *ngFor="let loc of locations"
          (click)="openDetails(loc)"
          class="bg-zone-panel border border-zone-border shadow-sm hover:shadow-xl hover:border-zone-green transition-all duration-300 group flex flex-col h-full cursor-pointer transform hover:-translate-y-1">
@@ -69,7 +67,6 @@
         </div>
       </div>
     </div>
-
   </div>
 
   <div *ngIf="!isLoading && locations.length === 0" class="p-10 text-center bg-zone-panel border border-zone-border text-zone-text opacity-60 font-mono transition-colors">
@@ -95,37 +92,37 @@
 </div>
 
 <div *ngIf="selectedLocation"
-     class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
+     class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-hidden"
      (click)="closeDetails()">
 
-  <div class="bg-zone-panel max-w-4xl w-full border-4 border-zone-dark shadow-2xl overflow-hidden relative transition-colors duration-300"
+  <div class="bg-zone-panel w-full max-w-4xl max-h-[90vh] flex flex-col border-4 border-zone-dark shadow-2xl relative transition-colors duration-300"
        (click)="$event.stopPropagation()">
 
     <button (click)="closeDetails()" class="absolute top-0 right-0 bg-zone-alert text-white px-4 py-2 font-bold hover:bg-red-700 z-10 transition cursor-pointer border-l border-b border-black">
       ZAMKNIJ X
     </button>
 
-    <div class="flex flex-col md:flex-row">
+    <div class="flex flex-col md:flex-row flex-1 overflow-hidden min-h-0">
 
-      <div class="md:w-3/5 bg-black flex items-center justify-center min-h-[300px] border-r border-zone-border">
+      <div class="md:w-3/5 bg-black flex items-center justify-center min-h-[200px] md:h-full border-r border-zone-border relative overflow-hidden">
         <img *ngIf="selectedLocation.image_path"
              [src]="'http://127.0.0.1:8000/storage/' + selectedLocation.image_path"
-             class="w-full h-full object-contain max-h-[80vh]">
+             class="w-full h-full object-contain">
         <div *ngIf="!selectedLocation.image_path" class="text-gray-500 font-mono">
           [BRAK DOKUMENTACJI FOTOGRAFICZNEJ]
         </div>
       </div>
 
-      <div class="md:w-2/5 p-8 flex flex-col bg-zone-gray transition-colors">
+      <div class="md:w-2/5 flex flex-col bg-zone-gray transition-colors h-full overflow-hidden min-h-0">
 
-        <div class="mb-6 border-b-2 border-zone-green pb-4">
+        <div class="p-6 md:p-8 border-b-2 border-zone-green shrink-0">
           <span class="text-xs font-mono text-zone-text opacity-50 block mb-1 transition-colors">IDENTYFIKATOR OBIEKTU: #{{ selectedLocation.id }}</span>
-          <h2 class="text-3xl font-bold uppercase text-zone-text leading-tight transition-colors">
+          <h2 class="text-2xl md:text-3xl font-bold uppercase text-zone-text leading-tight transition-colors">
             {{ selectedLocation.name }}
           </h2>
         </div>
 
-        <div class="space-y-4 flex-1 font-mono text-sm overflow-y-auto max-h-[40vh] pr-2 custom-scrollbar">
+        <div class="p-6 md:p-8 pt-4 flex-1 overflow-y-auto custom-scrollbar space-y-4">
 
           <div>
             <span class="block text-xs text-zone-text opacity-60 font-bold uppercase transition-colors">Opis Taktyczny:</span>
@@ -153,11 +150,10 @@
 
           <a [routerLink]="['/locations', selectedLocation.id]"
              class="block w-full text-center bg-zone-dark text-white py-3 mt-6 font-bold uppercase hover:bg-black transition border-b-4 border-zone-green active:border-0 active:translate-y-1 cursor-pointer">
-            Przejdź do formularza rezerwacji
+            Sprawdź Szczegóły & Rezerwuj
           </a>
 
         </div>
-
       </div>
     </div>
   </div>
