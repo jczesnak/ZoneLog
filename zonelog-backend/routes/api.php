@@ -7,6 +7,7 @@ use App\Http\Controllers\LocationController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\EquipmentController;
+use App\Http\Controllers\LocationLogController; // <--- 1. NOWY IMPORT
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -37,6 +38,12 @@ Route::middleware('auth:api')->group(function () {
     Route::post('/locations', [LocationController::class, 'store']);
     Route::post('/locations/{id}', [LocationController::class, 'update']);
     Route::delete('/locations/{id}', [LocationController::class, 'destroy']);
+
+    // --- 2. NOWE TRASY: Dziennik Wypraw (Logi) ---
+    Route::get('/locations/{id}/logs', [LocationLogController::class, 'index']);
+    Route::delete('/logs/{id}', [App\Http\Controllers\LocationLogController::class, 'destroy']);
+    Route::post('/locations/{id}/logs', [LocationLogController::class, 'store']);
+    // ---------------------------------------------
 
     // Dla admina
     Route::middleware('is_admin')->group(function () {
