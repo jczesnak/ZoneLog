@@ -8,6 +8,7 @@ use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\LocationLogController;
+use App\Http\Controllers\LoanController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -21,6 +22,10 @@ Route::middleware('auth:api')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/profile', [AuthController::class, 'updateProfile']);
+
+    Route::post('/loans', [LoanController::class, 'store']);
+    Route::get('/loans', [LoanController::class, 'index']);
+    Route::delete('/loans/{id}', [LoanController::class, 'destroy']);
 
     // Rezerwacje
     Route::post('/reservations', [ReservationController::class, 'store']);
@@ -60,6 +65,9 @@ Route::middleware('auth:api')->group(function () {
         Route::post('/equipment/{id}', [EquipmentController::class, 'update']);
         Route::delete('/equipment/{id}', [EquipmentController::class, 'destroy']);
         Route::patch('/equipment/{id}/status', [EquipmentController::class, 'changeStatus']);
+
+        Route::get('/admin/loans', [LoanController::class, 'indexAdmin']);
+        Route::patch('/admin/loans/{id}/status', [LoanController::class, 'changeStatus']);
     });
 
 });
