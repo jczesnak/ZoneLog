@@ -76,18 +76,18 @@ export class LocationsService {
     return this.http.post(`${this.apiUrl}/loans`, data);
   }
 
-  getMyLoans(): Observable<any> {
-    return this.http.get(`${this.apiUrl}/loans`);
+  getMyLoans() {
+  return this.http.get<any[]>(this.apiUrl + '/loans');
   }
-
   deleteLoan(id: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/loans/${id}`);
   }
 
   // Admin
   getAllLoans(): Observable<any> {
-    return this.http.get(`${this.apiUrl}/admin/loans`);
+    return this.http.get<any[]>(`${this.apiUrl}/admin/loans`);
   }
+
 
   updateLoanStatus(id: number, status: string): Observable<any> {
     return this.http.patch(`${this.apiUrl}/admin/loans/${id}/status`, { status });
