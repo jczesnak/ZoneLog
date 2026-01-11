@@ -61,6 +61,39 @@
                     class="w-full p-4 border-2 border-zone-border bg-white dark:bg-black/20 text-zone-text focus:border-zone-green focus:ring-0 outline-none transition-colors resize-none rounded-sm shadow-sm"></textarea>
         </div>
 
+        <div class="border-t border-dashed border-zone-border pt-4 mt-4">
+            <label class="block text-xs font-bold uppercase mb-3 text-zone-text opacity-80 transition-colors flex items-center gap-2">
+                <span>🎥</span> Dobierz sprzęt (opcjonalnie)
+            </label>
+            
+            <div *ngIf="equipmentList.length > 0" class="max-h-48 overflow-y-auto space-y-2 pr-2 custom-scrollbar">
+                <div *ngFor="let item of equipmentList" 
+                     class="flex items-center p-3 border border-zone-border rounded-sm hover:border-zone-green transition-colors cursor-pointer bg-white dark:bg-black/10 group">
+                    
+                    <input type="checkbox" 
+                           [id]="'eq-' + item.id" 
+                           [value]="item.id"
+                           (change)="toggleEquipment(item.id, $event)"
+                           class="w-4 h-4 text-zone-green bg-gray-100 border-gray-300 rounded focus:ring-zone-green focus:ring-2 cursor-pointer">
+                    
+                    <label [for]="'eq-' + item.id" class="ml-3 text-sm font-mono text-zone-text cursor-pointer w-full flex justify-between">
+                        <span>
+                            {{ item.name }}
+                            <span class="text-[10px] text-gray-400 ml-1">[{{ item.status }}]</span>
+                        </span>
+                        <span class="text-[10px] text-gray-400 group-hover:text-zone-green uppercase">
+                           {{ item.weight_kg ? item.weight_kg + 'kg' : '' }}
+                        </span>
+                    </label>
+                </div>
+                <p class="text-[10px] text-gray-500 mt-2 font-mono">* Zaznaczony sprzęt zostanie zarezerwowany na ten sam termin.</p>
+            </div>
+
+            <div *ngIf="equipmentList.length === 0" class="p-3 border border-red-500/30 bg-red-500/10 rounded text-center">
+                <p class="text-xs text-red-500 font-bold font-mono">LISTA SPRZĘTU JEST PUSTA (0 elementów)</p>
+                <p class="text-[10px] text-gray-400 mt-1">Sprawdź czy w bazie jest sprzęt i czy TS go nie filtruje.</p>
+            </div>
+        </div>
         <div class="p-4 bg-white dark:bg-white/5 border-l-4 border-zone-dark dark:border-gray-500 shadow-sm transition-all duration-300"
              *ngIf="durationDays > 0">
           <div class="flex justify-between items-center">
@@ -159,5 +192,4 @@
 
     </div>
   </div>
-
 </div>

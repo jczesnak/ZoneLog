@@ -20,6 +20,9 @@ Route::get('/public/locations', [LocationController::class, 'publicIndex']);
 // Trasy chronione (Dla zalogowanych)
 Route::middleware('auth:api')->group(function () {
 
+    Route::get('/equipment', [EquipmentController::class, 'index']);
+    Route::get('/equipment/{id}', [EquipmentController::class, 'show']);
+
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/profile', [AuthController::class, 'updateProfile']);
 
@@ -59,8 +62,7 @@ Route::middleware('auth:api')->group(function () {
         Route::patch('/locations/{id}/status', [LocationController::class, 'changeStatus']);
 
         // Sprzęt
-        Route::get('/equipment', [EquipmentController::class, 'index']);
-        Route::get('/equipment/{id}', [EquipmentController::class, 'show']);
+
         Route::post('/equipment', [EquipmentController::class, 'store']);
         Route::post('/equipment/{id}', [EquipmentController::class, 'update']);
         Route::delete('/equipment/{id}', [EquipmentController::class, 'destroy']);

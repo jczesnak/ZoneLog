@@ -1,0 +1,31 @@
+Folder PATH listing
+Volume serial number is 3C7B-B022
+C:.
+│   backend.txt
+│   
+├───Http
+│   ├───Controllers
+│   │       AuthController.php
+│   │       Controller.php
+│   │       EquipmentController.php
+│   │       LoanController.php
+│   │       LocationController.php
+│   │       LocationLogController.php
+│   │       PasswordResetController.php
+│   │       ReservationController.php
+│   │       UserController.php
+│   │       
+│   └───Middleware
+│           IsAdmin.php
+│           
+├───Models
+│       Equipment.php
+│       Loan.php
+│       Location.php
+│       LocationLog.php
+│       Reservation.php
+│       User.php
+│       
+└───Providers
+        AppServiceProvider.php
+        

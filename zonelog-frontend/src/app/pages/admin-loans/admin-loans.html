@@ -4,27 +4,27 @@
     
     <div class="bg-zone-dark text-white p-5 border-b-4 border-zone-green flex justify-between items-center">
       <div class="flex items-center gap-3">
-        <span class="text-2xl">📅</span>
+        <span class="text-2xl">🗂️</span>
         <h2 class="text-xl font-bold font-mono uppercase tracking-widest">
           Zarządzanie Wypożyczeniami
         </h2>
       </div>
       <span class="text-xs font-mono bg-gray-800 px-2 py-1 rounded text-gray-300 border border-gray-600">
-        TOTAL: {{ loans.length }}
+        SUMA: {{ loans.length }}
       </span>
     </div>
 
     <div *ngIf="loading" class="p-12 text-center animate-pulse">
       <p class="text-4xl mb-4">📡</p>
       <p class="text-zone-text font-mono uppercase tracking-widest text-sm opacity-70">
-        Synchronizacja danych...
+        Pobieranie danych z PDA...
       </p>
     </div>
 
     <div *ngIf="!loading && loans.length === 0" class="p-12 text-center">
       <p class="text-4xl mb-4 opacity-50">📭</p>
       <p class="text-zone-text font-mono uppercase text-sm opacity-70">
-        Brak wniosków w systemie.
+        Brak aktywnych wniosków w bazie.
       </p>
     </div>
 
@@ -33,12 +33,11 @@
         
         <thead class="uppercase text-xs tracking-wider border-b border-zone-border bg-black/10 dark:bg-white/5">
           <tr>
-            <th class="p-4 opacity-70">ID</th>
-            <th class="p-4 opacity-70">Użytkownik</th>
-            <th class="p-4 opacity-70">Lokacja</th>
-            <th class="p-4 opacity-70">Termin</th>
+            <th class="p-4 opacity-70 w-16">ID</th>
+            <th class="p-4 opacity-70">Stalker (Użytkownik)</th>
+            <th class="p-4 opacity-70">Zasób (Lokacja / Sprzęt)</th> <th class="p-4 opacity-70">Termin</th>
             <th class="p-4 opacity-70">Status</th>
-            <th class="p-4 text-right opacity-70">Akcje</th>
+            <th class="p-4 text-right opacity-70">Działania</th>
           </tr>
         </thead>
 
@@ -48,57 +47,84 @@
             <td class="p-4 font-bold opacity-50">#{{ loan.id }}</td>
             
             <td class="p-4">
-              <div class="font-bold">{{ loan.user?.name }}</div>
-              <div class="text-[10px] opacity-60 uppercase">{{ loan.user?.email }}</div>
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded bg-gray-700 flex items-center justify-center text-xs text-white">
+                    {{ loan.user?.name?.charAt(0) || '?' }}
+                </div>
+                <div>
+                    <div class="font-bold text-white">{{ loan.user?.name || 'Nieznany' }}</div>
+                    <div class="text-[10px] opacity-60 uppercase">{{ loan.user?.email }}</div>
+                </div>
+              </div>
             </td>
             
             <td class="p-4">
-              <span class="font-bold text-zone-green uppercase">
-                {{ loan.location?.name || 'Nieznany (ID: ' + loan.location_id + ')' }}
-              </span>
-            </td>
-            
-            <td class="p-4">
-              <div class="flex flex-col text-xs">
-                <span class="opacity-80">OD: {{ loan.start_date | date:'dd.MM.yyyy' }}</span>
-                <span class="opacity-80">DO: {{ loan.end_date | date:'dd.MM.yyyy' }}</span>
+              <div *ngIf="loan.location" class="flex flex-col">
+                <span class="font-bold uppercase text-zone-green flex items-center gap-1">
+                   📍 {{ loan.location.name }}
+                </span>
+                <span class="text-[10px] opacity-50 ml-5">TYP: LOKACJA</span>
+              </div>
+
+              <div *ngIf="loan.equipment" class="flex flex-col">
+                <span class="font-bold uppercase text-blue-400 flex items-center gap-1">
+                   🛠️ {{ loan.equipment.name }}
+                </span>
+                <span class="text-[10px] opacity-50 ml-5">TYP: SPRZĘT</span>
+              </div>
+
+              <div *ngIf="!loan.location && !loan.equipment" class="text-red-500 font-bold text-xs">
+                ⚠️ USUNIĘTY ZASÓB
               </div>
             </td>
 
             <td class="p-4">
-              <span class="px-2 py-1 rounded-sm text-[10px] font-bold uppercase border"
+              <div class="flex flex-col text-xs bg-black/20 p-2 rounded border border-white/10 inline-block">
+                <span class="opacity-80">OD: <span class="text-white">{{ loan.start_date | date:'dd.MM.yyyy' }}</span></span>
+                <span class="opacity-80">DO: <span class="text-white">{{ loan.end_date | date:'dd.MM.yyyy' }}</span></span>
+              </div>
+            </td>
+
+            <td class="p-4">
+              <span class="px-2 py-1 rounded-sm text-[10px] font-bold uppercase border inline-flex items-center gap-1"
                 [ngClass]="{
-                  'bg-yellow-500/20 text-yellow-600 border-yellow-600': loan.status === 'pending',
-                  'bg-green-500/20 text-green-600 border-green-600': loan.status === 'active' || loan.status === 'confirmed',
-                  'bg-red-500/20 text-red-600 border-red-600': loan.status === 'rejected',
-                  'bg-blue-500/20 text-blue-600 border-blue-600': loan.status === 'returned'
+                  'bg-yellow-500/10 text-yellow-500 border-yellow-600': loan.status === 'pending',
+                  'bg-green-500/10 text-green-500 border-green-600': loan.status === 'active' || loan.status === 'confirmed',
+                  'bg-red-500/10 text-red-500 border-red-600': loan.status === 'rejected',
+                  'bg-blue-500/10 text-blue-400 border-blue-600': loan.status === 'returned'
                 }">
-                {{ loan.status }}
+                <span *ngIf="loan.status === 'pending'">⏳ OCZEKUJE</span>
+                <span *ngIf="loan.status === 'active'">🟢 AKTYWNE</span>
+                <span *ngIf="loan.status === 'rejected'">🔴 ODRZUCONE</span>
+                <span *ngIf="loan.status === 'returned'">🔵 ZWRÓCONE</span>
               </span>
             </td>
 
-            <td class="p-4 text-right space-x-2">
-              
-              <ng-container *ngIf="loan.status === 'pending'">
-                <button (click)="updateStatus(loan.id, 'active')" 
-                        class="bg-green-700 text-white px-3 py-1 text-[10px] font-bold uppercase hover:bg-green-600 transition shadow-sm border border-green-800">
-                  Zatwierdź
+            <td class="p-4 text-right">
+              <div class="flex justify-end gap-2">
+                
+                <ng-container *ngIf="loan.status === 'pending'">
+                  <button (click)="updateStatus(loan.id, 'active')" 
+                          title="Zatwierdź wniosek"
+                          class="bg-green-800 hover:bg-green-700 text-white p-2 rounded-sm border border-green-600 transition">
+                    ✔️
+                  </button>
+                  <button (click)="updateStatus(loan.id, 'rejected')" 
+                          title="Odrzuć wniosek"
+                          class="bg-red-900 hover:bg-red-800 text-white p-2 rounded-sm border border-red-700 transition">
+                    ❌
+                  </button>
+                </ng-container>
+
+                <button *ngIf="loan.status === 'active'" (click)="updateStatus(loan.id, 'returned')"
+                        class="bg-blue-900 hover:bg-blue-800 text-white px-3 py-1 text-[10px] font-bold uppercase border border-blue-700 transition flex items-center gap-2">
+                  <span>📥 Odbierz</span>
                 </button>
-                <button (click)="updateStatus(loan.id, 'rejected')" 
-                        class="bg-red-800 text-white px-3 py-1 text-[10px] font-bold uppercase hover:bg-red-700 transition shadow-sm border border-red-900">
-                  Odrzuć
-                </button>
-              </ng-container>
 
-              <button *ngIf="loan.status === 'active'" (click)="updateStatus(loan.id, 'returned')"
-                      class="bg-blue-800 text-white px-3 py-1 text-[10px] font-bold uppercase hover:bg-blue-700 transition shadow-sm border border-blue-900">
-                Zgłoś Zwrot
-              </button>
-
-              <span *ngIf="loan.status === 'rejected' || loan.status === 'returned'" class="text-xs opacity-30 font-bold uppercase">
-                Zakończone
-              </span>
-
+                <span *ngIf="loan.status === 'rejected' || loan.status === 'returned'" class="text-xs opacity-20 font-mono uppercase">
+                  -- ARCHIWUM --
+                </span>
+              </div>
             </td>
 
           </tr>
