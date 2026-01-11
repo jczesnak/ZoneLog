@@ -24,6 +24,10 @@
             <a routerLink="/my-locations" class="px-4 py-2 text-sm font-mono text-gray-300 hover:text-white hover:bg-gray-700 transition uppercase flex items-center gap-2">
               <span class="hidden md:inline">Moje Lokacje</span>
             </a>
+            
+            <a routerLink="/my-loans" class="px-4 py-2 text-sm font-mono text-gray-300 hover:text-white hover:bg-gray-700 transition uppercase flex items-center gap-2">
+               <span class="hidden md:inline">Moje Wypożyczenia</span>
+            </a>
           </ng-container>
 
           <ng-container *ngIf="authService.isAdmin()">
@@ -37,7 +41,7 @@
               <div class="text-gray-200 text-sm font-bold font-mono uppercase group-hover:text-zone-green transition">
                 {{ user?.name }}
               </div>
-              <div class="text-[10px] text-gray-500 font-mono uppercase tracking-widest">
+              <div class="text-10px text-gray-500 font-mono uppercase tracking-widest">
                 {{ user?.role === 'admin' ? 'Administrator' : 'Użytkownik' }}
               </div>
             </div>

@@ -127,7 +127,7 @@ export class LocationDetails implements OnInit {
       notes: this.notes
     };
 
-    this.locationsService.createReservation(payload).subscribe({
+    this.locationsService.createLoan(payload).subscribe({
       next: () => {
         alert('Rezerwacja zakończona sukcesem!');
         this.router.navigate(['/my-locations']);

@@ -1,0 +1,84 @@
+<div class="min-h-screen bg-zone-gray p-6 md:p-12">
+  <div class="max-w-5xl mx-auto">
+    
+    <div class="flex items-center justify-between mb-8 border-b-2 border-gray-700 pb-4">
+      <h2 class="text-3xl font-bold uppercase text-white font-mono tracking-widest">
+        <span class="text-zone-green">///</span> Moje Wypożyczenia
+      </h2>
+      <a routerLink="/catalog" class="text-xs font-mono text-gray-400 hover:text-white uppercase border border-gray-600 px-3 py-1 hover:bg-gray-700 transition">
+        + Nowa Rezerwacja
+      </a>
+    </div>
+
+    <div *ngIf="loading" class="text-center py-20 animate-pulse">
+      <p class="text-4xl mb-4">📡</p>
+      <p class="text-zone-green font-mono uppercase text-sm tracking-widest">Pobieranie danych z bazy...</p>
+    </div>
+
+    <div *ngIf="!loading && loans.length === 0" class="bg-zone-panel p-12 text-center border border-gray-700 shadow-lg">
+      <p class="text-5xl mb-4 grayscale opacity-50">📂</p>
+      <h3 class="text-xl text-white font-bold uppercase mb-2">Brak aktywnych wypożyczeń</h3>
+      <p class="text-gray-400 text-sm font-mono mb-8">Twój dziennik jest pusty. Znajdź obiekt i zarezerwuj termin.</p>
+      
+      <a routerLink="/catalog" class="inline-block bg-zone-green text-black px-6 py-3 font-bold uppercase text-sm hover:bg-green-400 transition shadow-md border-b-4 border-green-800 active:border-0 active:translate-y-1">
+        Przejdź do Katalogu
+      </a>
+    </div>
+
+    <div *ngIf="!loading && loans.length > 0" class="space-y-4">
+      
+      <div *ngFor="let loan of loans" class="bg-zone-panel group hover:bg-[#252525] transition p-0 flex flex-col md:flex-row shadow-lg border border-gray-700 border-l-8 overflow-hidden relative"
+           [ngClass]="{
+             'border-l-yellow-500': loan.status === 'pending',
+             'border-l-green-600': loan.status === 'active' || loan.status === 'confirmed',
+             'border-l-red-600': loan.status === 'rejected',
+             'border-l-blue-600': loan.status === 'returned'
+           }">
+
+        <div class="absolute top-0 right-0 px-2 py-1 text-[10px] font-bold uppercase font-mono tracking-wider backdrop-blur-sm"
+             [ngClass]="{
+               'bg-yellow-500/10 text-yellow-500': loan.status === 'pending',
+               'bg-green-500/10 text-green-500': loan.status === 'active',
+               'bg-red-500/10 text-red-500': loan.status === 'rejected',
+               'bg-blue-500/10 text-blue-400': loan.status === 'returned'
+             }">
+          {{ loan.status }}
+        </div>
+
+        <div class="p-6 flex-1">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="font-bold text-xl text-gray-100 uppercase mb-1 tracking-wide">
+                {{ loan.location?.name || 'Nieznany Obiekt #' + loan.equipment_id }}
+              </h3>
+              <p class="text-xs text-gray-400 font-mono flex items-center gap-2">
+                <span class="text-gray-500">📅</span> {{ loan.start_date | date:'dd.MM.yyyy' }}
+                <span class="text-zone-green">➜</span>
+                <span class="text-gray-500">🏁</span> {{ loan.end_date | date:'dd.MM.yyyy' }}
+              </p>
+            </div>
+          </div>
+          
+          <div *ngIf="loan.notes" class="mt-4 text-sm text-gray-300 bg-black/20 p-2 border-l-2 border-gray-600 italic font-mono">
+            "{{ loan.notes }}"
+          </div>
+        </div>
+
+        <div class="bg-black/20 p-4 flex items-center justify-center md:justify-end border-t md:border-t-0 md:border-l border-gray-700 w-full md:w-auto">
+          
+          <button *ngIf="loan.status === 'pending'" (click)="cancelLoan(loan.id)" 
+                  class="text-red-500 hover:text-white hover:bg-red-700 border border-red-800/50 hover:border-red-600 px-4 py-2 text-xs font-bold uppercase transition w-full md:w-auto tracking-wider">
+            Anuluj Wniosek
+          </button>
+
+          <span *ngIf="loan.status !== 'pending'" class="text-xs text-gray-600 font-mono uppercase text-center select-none">
+            Brak dostępnych<br>akcji
+          </span>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
