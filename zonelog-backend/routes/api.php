@@ -9,6 +9,7 @@ use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\LocationLogController;
 use App\Http\Controllers\LoanController;
+use App\Http\Controllers\StatsController; // <--- NOWY IMPORT
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -53,6 +54,9 @@ Route::middleware('auth:api')->group(function () {
 
     // Dla admina
     Route::middleware('is_admin')->group(function () {
+        // Statystyki - NOWE
+        Route::get('/admin/stats', [StatsController::class, 'index']);
+
         // Użytkownicy
         Route::get('/users', [UserController::class, 'index']);
         Route::delete('/users/{id}', [UserController::class, 'destroy']);
@@ -62,7 +66,6 @@ Route::middleware('auth:api')->group(function () {
         Route::patch('/locations/{id}/status', [LocationController::class, 'changeStatus']);
 
         // Sprzęt
-
         Route::post('/equipment', [EquipmentController::class, 'store']);
         Route::post('/equipment/{id}', [EquipmentController::class, 'update']);
         Route::delete('/equipment/{id}', [EquipmentController::class, 'destroy']);

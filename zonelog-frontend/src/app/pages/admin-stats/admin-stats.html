@@ -1,0 +1,83 @@
+<div class="space-y-6 bg-zone-gray min-h-screen p-6">
+
+  <div class="bg-zone-panel border border-zone-border p-6 shadow-lg transition-colors duration-300">
+    <div class="border-b-4 border-zone-green pb-4">
+      <h2 class="text-2xl font-bold uppercase tracking-widest text-zone-text transition-colors">
+        📊 Statystyki Strefy
+      </h2>
+      <p class="text-xs font-mono text-zone-text opacity-60 mt-1 transition-colors">
+        RAPORT OPERACYJNY SYSTEMU ZONELOG
+      </p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-zone-text font-mono animate-pulse p-4 text-center opacity-70">
+    Ładowanie danych ze stacji bazowej...
+  </div>
+
+  <div *ngIf="!loading && stats" class="space-y-6">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+
+          <div class="bg-zone-panel border border-zone-border border-l-4 border-l-zone-green p-4 shadow-lg transition-colors">
+              <div class="text-zone-text opacity-60 text-xs font-mono uppercase">Użytkownicy</div>
+              <div class="text-3xl font-bold text-zone-text font-mono mt-1 transition-colors">{{ stats.users_count }}</div>
+          </div>
+
+          <div class="bg-zone-panel border border-zone-border border-l-4 border-l-blue-500 p-4 shadow-lg transition-colors">
+              <div class="text-zone-text opacity-60 text-xs font-mono uppercase">Lokacje w bazie</div>
+              <div class="text-3xl font-bold text-zone-text font-mono mt-1 transition-colors">{{ stats.locations_count }}</div>
+          </div>
+
+          <div class="bg-zone-panel border border-zone-border border-l-4 border-l-purple-500 p-4 shadow-lg transition-colors">
+              <div class="text-zone-text opacity-60 text-xs font-mono uppercase">Całkowity Sprzęt</div>
+              <div class="text-3xl font-bold text-zone-text font-mono mt-1 transition-colors">{{ stats.equipment_count }}</div>
+          </div>
+
+      </div>
+
+      <div class="bg-zone-panel border border-zone-border p-6 shadow-lg transition-colors duration-300">
+
+          <div class="mb-4 border-b border-zone-border pb-2">
+            <h3 class="text-xl font-bold font-mono text-zone-text uppercase transition-colors">
+                🏆 Najczęściej Wypożyczany Ekwipunek
+            </h3>
+          </div>
+
+          <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-zone-border transition-colors">
+                  <thead>
+                      <tr class="bg-gray-100 dark:bg-white/5 text-zone-text uppercase text-xs font-bold font-mono select-none transition-colors">
+                          <th class="p-3 border border-zone-border">Sprzęt</th>
+                          <th class="p-3 border border-zone-border text-right">Liczba wypożyczeń</th>
+                      </tr>
+                  </thead>
+                  <tbody class="text-sm font-mono text-zone-text transition-colors">
+                      <tr *ngFor="let item of stats.popular_equipment"
+                          class="hover:bg-green-50 dark:hover:bg-white/5 transition border-b border-zone-border">
+
+                          <td class="p-3 border border-zone-border flex items-center gap-3">
+                              <div class="w-10 h-10 border border-zone-border bg-gray-200 dark:bg-white/10 p-1 flex-shrink-0">
+                                  <img *ngIf="item.image" [src]="'http://127.0.0.1:8000/storage/' + item.image" class="w-full h-full object-cover">
+                                  <div *ngIf="!item.image" class="w-full h-full flex items-center justify-center text-[8px] opacity-40">BRAK</div>
+                              </div>
+                              <span class="font-bold uppercase">{{ item.name }}</span>
+                          </td>
+
+                          <td class="p-3 border border-zone-border text-right font-bold text-zone-green">
+                              {{ item.count }}
+                          </td>
+                      </tr>
+
+                      <tr *ngIf="stats.popular_equipment.length === 0">
+                          <td colspan="2" class="p-8 text-center text-zone-text opacity-50 font-mono italic border border-zone-border">
+                              BRAK DANYCH O WYPOŻYCZENIACH.
+                          </td>
+                      </tr>
+                  </tbody>
+              </table>
+          </div>
+      </div>
+
+  </div>
+</div>
