@@ -130,3 +130,135 @@ C:.
             user.spec.ts
             user.ts
             
+Folder PATH listing
+Volume serial number is 3C7B-B022
+C:.
+│   frontend.txt
+│   index.html
+│   main.ts
+│   styles.css
+│   
+└───app
+    │   app.config.ts
+    │   app.css
+    │   app.html
+    │   app.routes.ts
+    │   app.spec.ts
+    │   app.ts
+    │   
+    ├───components
+    │   └───spinner
+    │           spinner.component.ts
+    │           
+    ├───interceptors
+    │       loading.interceptor.ts
+    │       
+    ├───layouts
+    │   └───admin-layout
+    │           admin-layout.css
+    │           admin-layout.html
+    │           admin-layout.spec.ts
+    │           admin-layout.ts
+    │           
+    ├───pages
+    │   ├───admin-equipment
+    │   │       admin-equipment.html
+    │   │       admin-equipment.ts
+    │   │       
+    │   ├───admin-loans
+    │   │       admin-loans.css
+    │   │       admin-loans.html
+    │   │       admin-loans.spec.ts
+    │   │       admin-loans.ts
+    │   │       
+    │   ├───admin-locations
+    │   │       admin-locations.css
+    │   │       admin-locations.html
+    │   │       admin-locations.spec.ts
+    │   │       admin-locations.ts
+    │   │       
+    │   ├───admin-users
+    │   │       admin-users.css
+    │   │       admin-users.html
+    │   │       admin-users.spec.ts
+    │   │       admin-users.ts
+    │   │       
+    │   ├───catalog
+    │   │       catalog.css
+    │   │       catalog.html
+    │   │       catalog.spec.ts
+    │   │       catalog.ts
+    │   │       
+    │   ├───forgot-password
+    │   │       forgot-password.css
+    │   │       forgot-password.html
+    │   │       forgot-password.spec.ts
+    │   │       forgot-password.ts
+    │   │       
+    │   ├───home
+    │   │       home.css
+    │   │       home.html
+    │   │       home.spec.ts
+    │   │       home.ts
+    │   │       
+    │   ├───location-details
+    │   │       location-details.css
+    │   │       location-details.html
+    │   │       location-details.spec.ts
+    │   │       location-details.ts
+    │   │       
+    │   ├───location-form
+    │   │       location-form.css
+    │   │       location-form.html
+    │   │       location-form.ts
+    │   │       
+    │   ├───login
+    │   │       login.css
+    │   │       login.html
+    │   │       login.spec.ts
+    │   │       login.ts
+    │   │       
+    │   ├───my-loans
+    │   │       my-loans.css
+    │   │       my-loans.html
+    │   │       my-loans.spec.ts
+    │   │       my-loans.ts
+    │   │       
+    │   ├───my-locations
+    │   │       my-locations.css
+    │   │       my-locations.html
+    │   │       my-locations.ts
+    │   │       
+    │   ├───profile
+    │   │       profile.css
+    │   │       profile.html
+    │   │       profile.spec.ts
+    │   │       profile.ts
+    │   │       
+    │   ├───register
+    │   │       register.css
+    │   │       register.html
+    │   │       register.spec.ts
+    │   │       register.ts
+    │   │       
+    │   └───reset-password
+    │           reset-password.css
+    │           reset-password.html
+    │           reset-password.spec.ts
+    │           reset-password.ts
+    │           
+    └───services
+            admin-guard.ts
+            auth-guard.spec.ts
+            auth-guard.ts
+            auth-interceptor.spec.ts
+            auth-interceptor.ts
+            auth.spec.ts
+            auth.ts
+            equipment.service.ts
+            loading.service.ts
+            locations.service.ts
+            theme.service.ts
+            user.spec.ts
+            user.ts
+            
