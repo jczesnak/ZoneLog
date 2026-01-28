@@ -26,11 +26,21 @@ export class LocationFormComponent implements OnInit {
     private route: ActivatedRoute
   ) {
     this.form = this.fb.group({
-      name: ['', Validators.required],
-      description: ['', Validators.required],
-      latitude: [''],
-      longitude: ['']
-    });
+  name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
+  description: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(500)]],
+  
+  
+  latitude: ['', [
+    Validators.required, 
+    Validators.min(-90), 
+    Validators.max(90)
+  ]],
+  longitude: ['', [
+    Validators.required, 
+    Validators.min(-180), 
+    Validators.max(180)
+  ]]
+});
   }
 
   ngOnInit(): void {

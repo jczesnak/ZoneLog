@@ -1,4 +1,5 @@
-<div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8 bg-zone-gray transition-colors duration-300"> <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+<div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8 bg-zone-gray transition-colors duration-300"> 
+  <div class="sm:mx-auto sm:w-full sm:max-w-sm">
     <h2 class="mt-10 text-center text-3xl font-bold tracking-tight text-zone-text uppercase transition-colors">
       Nowy Użytkownik
     </h2>
@@ -9,34 +10,80 @@
 
   <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
     <div class="bg-zone-panel p-8 border border-zone-border shadow-lg transition-colors duration-300">
-      <form class="space-y-6" (ngSubmit)="onRegister()">
+      
+      <form class="space-y-6" (ngSubmit)="onRegister()" #registerForm="ngForm">
 
         <div>
-          <label for="name" class="block text-sm font-mono font-medium leading-6 text-zone-text uppercase">Kryptonim / Imię</label>
+          <label for="name" class="block text-sm font-mono font-medium leading-6 text-zone-text uppercase">
+            Kryptonim / Imię <span class="text-red-500">*</span>
+          </label>
           <div class="mt-2">
-            <input [(ngModel)]="registerObj.name" name="name" id="name" type="text" required
-                   class="block w-full border-0 py-2 px-3 text-zone-text shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6 bg-white dark:bg-white/5 transition-colors">
+            <input [(ngModel)]="registerObj.name" 
+                   #nameRef="ngModel"
+                   name="name" 
+                   id="name" 
+                   type="text" 
+                   required
+                   minlength="3"
+                   class="block w-full border-0 py-2 px-3 text-zone-text shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6 bg-white dark:bg-white/5 transition-colors"
+                   [class.ring-red-500]="nameRef.invalid && nameRef.touched">
+            
+            <div *ngIf="nameRef.invalid && nameRef.touched" class="text-red-500 text-[10px] font-mono mt-1 font-bold">
+              <div *ngIf="nameRef.errors?.['required']">* POLE WYMAGANE</div>
+              <div *ngIf="nameRef.errors?.['minlength']">* MINIMUM 3 ZNAKI</div>
+            </div>
           </div>
         </div>
 
         <div>
-          <label for="email" class="block text-sm font-mono font-medium leading-6 text-zone-text uppercase">Email</label>
+          <label for="email" class="block text-sm font-mono font-medium leading-6 text-zone-text uppercase">
+            Email <span class="text-red-500">*</span>
+          </label>
           <div class="mt-2">
-            <input [(ngModel)]="registerObj.email" name="email" id="email" type="email" required
-                   class="block w-full border-0 py-2 px-3 text-zone-text shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6 bg-white dark:bg-white/5 transition-colors">
+            <input [(ngModel)]="registerObj.email" 
+                   #emailRef="ngModel"
+                   name="email" 
+                   id="email" 
+                   type="email" 
+                   required
+                   email
+                   pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                   class="block w-full border-0 py-2 px-3 text-zone-text shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6 bg-white dark:bg-white/5 transition-colors"
+                   [class.ring-red-500]="emailRef.invalid && emailRef.touched">
+            
+            <div *ngIf="emailRef.invalid && emailRef.touched" class="text-red-500 text-[10px] font-mono mt-1 font-bold">
+              <div *ngIf="emailRef.errors?.['required']">* EMAIL JEST WYMAGANY</div>
+              <div *ngIf="emailRef.errors?.['email'] || emailRef.errors?.['pattern']">* NIEPRAWIDŁOWY FORMAT (BRAK @?)</div>
+            </div>
           </div>
         </div>
 
         <div>
-          <label for="password" class="block text-sm font-mono font-medium leading-6 text-zone-text uppercase">Hasło</label>
+          <label for="password" class="block text-sm font-mono font-medium leading-6 text-zone-text uppercase">
+            Hasło <span class="text-red-500">*</span>
+          </label>
           <div class="mt-2">
-            <input [(ngModel)]="registerObj.password" name="password" id="password" type="password" required
-                   class="block w-full border-0 py-2 px-3 text-zone-text shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6 bg-white dark:bg-white/5 transition-colors">
+            <input [(ngModel)]="registerObj.password" 
+                   #passRef="ngModel"
+                   name="password" 
+                   id="password" 
+                   type="password" 
+                   required
+                   minlength="3"
+                   class="block w-full border-0 py-2 px-3 text-zone-text shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-zone-green sm:text-sm sm:leading-6 bg-white dark:bg-white/5 transition-colors"
+                   [class.ring-red-500]="passRef.invalid && passRef.touched">
+
+             <div *ngIf="passRef.invalid && passRef.touched" class="text-red-500 text-[10px] font-mono mt-1 font-bold">
+              <div *ngIf="passRef.errors?.['required']">* HASŁO JEST WYMAGANE</div>
+              <div *ngIf="passRef.errors?.['minlength']">* MINIMUM 6 ZNAKÓW</div>
+            </div>
           </div>
         </div>
 
         <div>
-          <button type="submit" class="flex w-full justify-center bg-zone-green px-3 py-2 text-sm font-bold leading-6 text-black shadow-sm hover:bg-zone-green-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 uppercase tracking-widest transition-colors cursor-pointer border border-transparent hover:border-white">
+          <button type="submit" 
+                  [disabled]="registerForm.invalid"
+                  class="flex w-full justify-center bg-zone-green px-3 py-2 text-sm font-bold leading-6 text-black shadow-sm hover:bg-zone-green-dark hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 uppercase tracking-widest transition-colors cursor-pointer border border-transparent hover:border-white disabled:opacity-50 disabled:cursor-not-allowed">
             Zarejestruj się
           </button>
         </div>
