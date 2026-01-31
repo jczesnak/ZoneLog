@@ -15,16 +15,16 @@ export class Login {
   loginObj = {
     email: '',
     password: '',
-    code: '' // Dodano pole na kod 2FA
+    code: '' 
   };
 
   errorMessage: string = '';
-  needs2FA: boolean = false; // Flaga sterująca widokiem (Hasło vs Kod)
+  needs2FA: boolean = false; 
 
   constructor(private authService: AuthService, private router: Router) {}
 
   onLogin() {
-    this.errorMessage = ''; // Czyść błędy przy każdej próbie
+    this.errorMessage = ''; 
 
     this.authService.login(this.loginObj).subscribe({
       next: (res) => {
@@ -37,7 +37,7 @@ export class Login {
         // SCENARIUSZ 1: Hasło poprawne, ale wymagane 2FA (Backend zwraca 403)
         if (err.status === 403 || (err.error && err.error.status === '2fa_required')) {
           this.needs2FA = true;
-          this.errorMessage = ''; // Nie pokazuj błędu, bo to nie błąd, tylko kolejny krok
+          this.errorMessage = ''; 
           return;
         }
 

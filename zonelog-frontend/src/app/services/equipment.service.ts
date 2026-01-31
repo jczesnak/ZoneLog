@@ -29,11 +29,10 @@ export class EquipmentService {
     return this.http.get<any>(`${this.apiUrl}/${id}`);
   }
 
-  // --- DODAJ TĘ METODĘ (Naprawa błędu) ---
+
   rentEquipment(payload: { equipment_id: number, start_date: string, end_date: string, notes: string }): Observable<any> {
     return this.http.post<any>(this.loansUrl, payload);
   }
-  // ---------------------------------------
 
   createEquipment(data: FormData): Observable<any> {
     return this.http.post<any>(this.apiUrl, data);

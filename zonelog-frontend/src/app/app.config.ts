@@ -6,6 +6,8 @@ import { routes } from './app.routes';
 import { authInterceptor } from './services/auth-interceptor';
 
 import { loadingInterceptor } from './interceptors/loading.interceptor';
+import { errorInterceptor } from './services/error.interceptor';
+
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,7 +16,8 @@ export const appConfig: ApplicationConfig = {
 
     provideHttpClient(withInterceptors([
         authInterceptor,
-        loadingInterceptor
+        loadingInterceptor,
+        errorInterceptor
     ]))
   ]
 };

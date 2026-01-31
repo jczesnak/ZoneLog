@@ -6,7 +6,6 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class UserService {
-  // Dostosuj adres jeśli masz inny port
   private apiUrl = 'http://127.0.0.1:8000/api/users';
 
   constructor(private http: HttpClient) { }
@@ -14,8 +13,8 @@ export class UserService {
   getUsers(page: number = 1, search: string = '', sortBy: string = 'created_at', sortDir: string = 'desc'): Observable<any> {
     let params = new HttpParams()
       .set('page', page.toString())
-      .set('sort_by', sortBy)   // Używamy zmiennej
-      .set('sort_dir', sortDir); // Używamy zmiennej
+      .set('sort_by', sortBy)   
+      .set('sort_dir', sortDir); 
 
     if (search) {
       params = params.set('search', search);

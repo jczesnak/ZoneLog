@@ -65,9 +65,8 @@ class AuthController extends Controller
 
         $user = Auth::guard('api')->user();
 
-        // Jeśli użytkownik ma włączone 2FA (posiada sekret w bazie)
+        // Jeśli użytkownik ma włączone 2FA 
         if (!empty($user->two_factor_secret)) {
-            // Jeśli frontend nie wysłał kodu, poproś o niego
             if (!$request->has('code') || empty($request->code)) {
                 return response()->json([
                     'status' => '2fa_required',
@@ -102,7 +101,7 @@ class AuthController extends Controller
         try {
             $user = User::find(Auth::id());
 
-            // Generujemy nowy sekret TOTP
+            // Generujemy nowy TOTP
             $otp = TOTP::create();
             $otp->setLabel($user->email);
             $otp->setIssuer('ZoneLog System');
@@ -151,7 +150,6 @@ class AuthController extends Controller
         $otp = TOTP::createFromSecret($tempSecret);
 
         if ($otp->verify($request->code)) {
-            // Kod poprawny -> Zapisujemy sekret w bazie
             $user->two_factor_secret = $tempSecret;
             $user->save();
 

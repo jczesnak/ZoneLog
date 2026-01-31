@@ -20,8 +20,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   return next(authReq).pipe(
     catchError((error) => {
       if (error.status === 401) {
-        localStorage.removeItem('token'); // Czyścimy śmieci
-        router.navigate(['/login']); // Wywalamy usera do logowania
+        localStorage.removeItem('token'); 
+        router.navigate(['/login']); 
       }
       return throwError(() => error);
     })

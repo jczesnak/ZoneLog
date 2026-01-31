@@ -1,17 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LocationsService } from '../../services/locations.service';
-import { RouterModule } from '@angular/router'; // Ważne dla routerLink
+import { RouterModule } from '@angular/router'; 
 
 @Component({
   selector: 'app-my-loans',
   standalone: true,
-  imports: [CommonModule, RouterModule], // Dodaj RouterModule
+  imports: [CommonModule, RouterModule], 
   templateUrl: './my-loans.html'
 })
 export class MyLoansComponent implements OnInit {
   loans: any[] = [];
-  loading: boolean = true; // 👇 To jest ważne dla HTML
+  loading: boolean = true; 
 
   constructor(private service: LocationsService) {}
 
@@ -19,7 +19,7 @@ export class MyLoansComponent implements OnInit {
     this.service.getMyLoans().subscribe({
       next: (res) => {
         this.loans = res;
-        this.loading = false; // Wyłączamy loader
+        this.loading = false; 
       },
       error: (err) => {
         console.error(err);
