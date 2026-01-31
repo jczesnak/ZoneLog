@@ -9,7 +9,7 @@ use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\LocationLogController;
 use App\Http\Controllers\LoanController;
-use App\Http\Controllers\StatsController; // <--- NOWY IMPORT
+use App\Http\Controllers\StatsController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);

@@ -17,13 +17,13 @@ export class ProfileComponent implements OnInit {
     avatar_path: '',
     role: '',
     created_at: null,
-    two_factor_enabled: false // ✅ Domyślnie false, backend nadpisze
+    two_factor_enabled: false 
   };
 
   selectedFile: File | null = null;
   previewUrl: string | null = null;
 
-  // Zmienne dla 2FA
+
   showSetup: boolean = false;
   showDisable: boolean = false;
 
@@ -43,7 +43,6 @@ export class ProfileComponent implements OnInit {
     if (userStr) {
       this.user = JSON.parse(userStr);
 
-      // ✅ Używamy avatar_url z appends (jeśli jest), albo starej logiki
       if (this.user.avatar_url) {
          this.previewUrl = this.user.avatar_url;
       } else if (this.user.avatar_path) {
@@ -90,7 +89,6 @@ export class ProfileComponent implements OnInit {
     });
   }
 
-  // --- LOGIKA 2FA ---
 
   start2FASetup() {
     this.authService.generate2FA().subscribe({
@@ -118,7 +116,6 @@ export class ProfileComponent implements OnInit {
       next: (res) => {
         alert('Sukces! 2FA jest teraz aktywne.');
 
-        // Backend zwraca zaktualizowanego usera, który ma two_factor_enabled = true
         localStorage.setItem('user', JSON.stringify(res.user));
         this.user = res.user;
 

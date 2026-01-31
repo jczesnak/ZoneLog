@@ -4,7 +4,7 @@ import { Injectable, signal } from '@angular/core';
   providedIn: 'root'
 })
 export class ThemeService {
-  isDarkMode = signal<boolean>(true); // Domyślnie startujemy z TRUE (ciemny)
+  isDarkMode = signal<boolean>(true); 
 
   constructor() {
     this.initTheme();
@@ -15,7 +15,7 @@ export class ThemeService {
     if (savedTheme) {
       this.setMode(savedTheme === 'dark');
     } else {
-      // Jeśli brak zapisu, sprawdzamy preferencje systemowe
+ 
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
       this.setMode(prefersDark.matches);
 

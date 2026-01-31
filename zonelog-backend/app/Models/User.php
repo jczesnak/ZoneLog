@@ -22,17 +22,17 @@ class User extends Authenticatable implements JWTSubject
         'two_factor_secret',
     ];
 
-    // To ukrywa sekret, żeby nikt go nie ukradł z API - TO MUSI ZOSTAĆ
+
     protected $hidden = [
         'password',
         'remember_token',
         'two_factor_secret',
     ];
 
-    // ✅ DODAJEMY TO: Lista pól, które Laravel ma "dorkleić" do JSONa
+
     protected $appends = [
         'two_factor_enabled',
-        'avatar_url' // Opcjonalnie, wygodne do zdjęć
+        'avatar_url' 
     ];
 
     protected function casts(): array
@@ -43,13 +43,13 @@ class User extends Authenticatable implements JWTSubject
         ];
     }
 
-    // ✅ LOGIKA: Jeśli sekret w bazie istnieje, zwróć TRUE
+
     public function getTwoFactorEnabledAttribute()
     {
         return !is_null($this->two_factor_secret);
     }
 
-    // ✅ Helper do URL awatara (opcjonalne, ale ułatwia życie w Angularze)
+
     public function getAvatarUrlAttribute()
     {
         if ($this->avatar_path) {

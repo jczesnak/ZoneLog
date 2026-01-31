@@ -8,9 +8,7 @@ import { AdminUsersComponent } from './pages/admin-users/admin-users';
 import { AdminLocationsComponent } from './pages/admin-locations/admin-locations';
 import { AdminEquipmentComponent } from './pages/admin-equipment/admin-equipment';
 import { AdminLoansComponent } from './pages/admin-loans/admin-loans';
-// 👇 NOWY IMPORT
 import { AdminStatsComponent } from './pages/admin-stats/admin-stats';
-
 import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout';
 
 import { authGuard } from './services/auth-guard';

@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-// <--- DODAJ
+
 import { AuthService } from '../../services/auth';
-import { forkJoin } from 'rxjs'; // <--- WAŻNE: Do łączenia zapytań
+import { forkJoin } from 'rxjs'; 
 import { LocationsService } from '../../services/locations.service';
 import { EquipmentService } from '../../services/equipment.service';
 
@@ -36,7 +36,7 @@ export class LocationDetails implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private locationsService: LocationsService,
-    private equipmentService: EquipmentService, // <--- WSTRZYKNIJ
+    private equipmentService: EquipmentService, 
     private authService: AuthService,
     private router: Router
   ) {}
@@ -49,7 +49,7 @@ export class LocationDetails implements OnInit {
     if (id) {
       this.loadLocation(Number(id));
       this.loadLogs(Number(id));
-      this.loadEquipment(); // <--- POBIERZ SPRZĘT
+      this.loadEquipment(); 
     }
   }
 
@@ -68,15 +68,12 @@ export class LocationDetails implements OnInit {
     });
   }
 
-  // POBIERANIE LISTY SPRZĘTU
   loadEquipment() {
-    // Pobieramy pierwszą stronę, sortujemy po nazwie
+
     this.equipmentService.getEquipment(1, '', 'name', 'asc').subscribe({
       next: (res: any) => {
         const items = res.data ? res.data : res;
         
-        // --- NAPRAWA: USUNIĘTO FILTR STATUSU ---
-        // Przypisujemy wszystko jak leci, bo sprzęt nie ma statusu lub status jest nieistotny
         this.equipmentList = items; 
         
         console.log('Pobrany sprzęt:', this.equipmentList);
@@ -94,10 +91,9 @@ export class LocationDetails implements OnInit {
     }
   }
 
-  // ... (Logi methods: submitLog, toggleMenu, deleteLog bez zmian) ...
+  
 
   submitLog() {
-    // ... (twój stary kod) ...
     if (!this.newLogContent.trim()) return;
     const realId = this.location?.id || (this.location?.data && this.location.data.id);
     this.locationsService.addLocationLog(realId, this.newLogContent).subscribe({
@@ -108,7 +104,6 @@ export class LocationDetails implements OnInit {
   toggleMenu(id: number) { this.activeMenuLogId = this.activeMenuLogId === id ? null : id; }
   closeMenu() { this.activeMenuLogId = null; }
   deleteLog(id: number) { 
-      // ... (twój stary kod) ...
       this.locationsService.deleteLocationLog(id).subscribe(() => {
           this.logs = this.logs.filter(l => l.id !== id);
       });
@@ -130,7 +125,6 @@ export class LocationDetails implements OnInit {
     if (!this.location) return;
     const locationId = this.location.id || (this.location.data && this.location.data.id);
 
-    // 1. Przygotuj żądanie dla LOKACJI
     const requests = [];
     
     const locationPayload = {
@@ -139,10 +133,9 @@ export class LocationDetails implements OnInit {
       end_date: this.endDate,
       notes: this.notes
     };
-    // Dodajemy request rezerwacji sali
+
     requests.push(this.locationsService.createLoan(locationPayload));
 
-    // 2. Przygotuj żądania dla wybranego SPRZĘTU (jeśli zaznaczono)
     this.selectedEquipmentIds.forEach(eqId => {
       const equipmentPayload = {
         equipment_id: eqId,
@@ -151,13 +144,10 @@ export class LocationDetails implements OnInit {
         notes: `Dodatek do rezerwacji lokacji: ${this.location.name}`
       };
       
-      // --- TU BYŁ BŁĄD ---
-      // Zamiast this.equipmentService.getEquipment (które pobiera listę)
-      // Używamy nowej metody rentEquipment (która rezerwuje)
+    
       requests.push(this.equipmentService.rentEquipment(equipmentPayload)); 
     });
 
-    // 3. Wyślij wszystko na raz
     forkJoin(requests).subscribe({
       next: (results) => {
         const count = results.length;

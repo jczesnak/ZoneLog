@@ -27,7 +27,6 @@ export class ForgotPasswordComponent {
     this.authService.forgotPassword(this.email).subscribe({
       next: (res: any) => {
         this.isLoading = false;
-        // Sukces: Backend zapisał link w logach
         this.message = 'Link resetujący został wysłany! Sprawdź swoje logi (lub email).';
       },
       error: (err) => {

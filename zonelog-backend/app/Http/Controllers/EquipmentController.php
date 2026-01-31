@@ -120,7 +120,7 @@ class EquipmentController extends Controller
         return response()->json(['status' => 'success', 'message' => 'Sprzęt usunięty.']);
     }
 
-    // SZYBKA ZMIANA STATUSU (Dla przycisków w tabeli)
+    //ZMIANA STATUSU (Dla przycisków w tabeli)
     public function changeStatus(Request $request, $id)
     {
         $request->validate([

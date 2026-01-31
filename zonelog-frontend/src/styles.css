@@ -24,7 +24,7 @@
   --border-color: #d1d5db;
 }
 
-/* 2. KONFIGURACJA TAILWIND */
+
 @theme {
   --color-zone-dark: var(--brand-dark);
   --color-zone-green: var(--brand-green);
@@ -33,7 +33,7 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* 3. WŁASNE KLASY ATOMOWE */
+
 .bg-zone-panel {
   background-color: var(--bg-panel);
   transition: background-color 0.3s ease;
@@ -54,7 +54,7 @@
   transition: border-color 0.3s ease;
 }
 
-/* 4. STYLE BAZOWE */
+
 html, body {
   min-height: 100%;
   margin: 0;
@@ -65,7 +65,7 @@ html, body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Reset inputów (Twoja wersja poprawiona - bez zmian) */
+
 input, select, textarea {
   width: 100%;
   background-color: var(--bg-panel);
@@ -91,23 +91,17 @@ button {
   cursor: pointer;
 }
 
-/* ======================================================== */
-/* 5. FIX DLA PRZYCISKÓW (NOWE - TYLKO TO DODANE)           */
-/* ======================================================== */
-
-/* Wymuszamy jaśniejszy kolor TYLKO na przyciskach i linkach, */
-/* które mają klasę .bg-zone-dark. Navbar (nav) pozostanie czarny. */
 
 button.bg-zone-dark,
 a.bg-zone-dark {
-  /* Ustawiamy szary (#333) zamiast czarnego (#1c1c1c), żeby było widać przycisk */
+ 
   background-color: #333333 !important;
   border: 1px solid var(--border-color);
 }
 
-/* Dla jasnego motywu (opcjonalnie, żeby też było ładnie) */
+
 :root.light-mode button.bg-zone-dark,
 :root.light-mode a.bg-zone-dark {
-    background-color: #1f2937 !important; /* Ciemnoszary */
+    background-color: #1f2937 !important; 
     color: white;
 }

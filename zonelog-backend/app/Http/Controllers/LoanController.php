@@ -8,8 +8,6 @@ use Illuminate\Support\Facades\Auth;
 
 class LoanController extends Controller
 {
-    // --- DLA UŻYTKOWNIKA ---
-
     // 1. Zapisz nowe wypożyczenie (Create)
     public function store(Request $request)
     {
@@ -44,15 +42,14 @@ class LoanController extends Controller
         'start_date' => $request->start_date,
         'end_date' => $request->end_date,
         'notes' => $request->notes,
-        'status' => 'pending' // Wniosek oczekuje
+        'status' => 'pending' 
     ]);
 
-    // --- NOWA CZĘŚĆ: ZABLOKUJ SPRZĘT ---
     // Jeśli to sprzęt, zmieniamy jego status, żeby nikt inny go nie wziął
     if ($request->equipment_id) {
         $equipment = \App\Models\Equipment::find($request->equipment_id);
         if ($equipment) {
-            $equipment->status = 'rented'; // Zmieniamy status na 'wypożyczony'
+            $equipment->status = 'rented'; 
             $equipment->save();
         }
     }
@@ -60,11 +57,12 @@ class LoanController extends Controller
     return response()->json($loan, 201);
     }
 
-    // 2. Moje wypożyczenia (User) - NAPRAWIONE WITH
+
     public function index()
     {
+
         $loans = Loan::where('user_id', Auth::id())
-            ->with(['location', 'equipment']) // <--- Dodano equipment
+            ->with(['location', 'equipment']) 
             ->orderBy('created_at', 'desc')
             ->get();
         return response()->json($loans);
@@ -79,7 +77,6 @@ class LoanController extends Controller
         return response()->json(['message' => 'Brak dostępu'], 403);
     }
 
-    // --- NOWA CZĘŚĆ: ZWOLNIJ SPRZĘT PRZY USUWANIU ---
     if ($loan->equipment_id) {
         $equipment = \App\Models\Equipment::find($loan->equipment_id);
         if ($equipment) {
@@ -96,18 +93,18 @@ class LoanController extends Controller
     // 4. Wszystkie wypożyczenia (Admin) - NAPRAWIONE WITH
     public function indexAdmin()
     {
-        $loans = Loan::with(['user', 'location', 'equipment']) // <--- Dodano equipment
+        $loans = Loan::with(['user', 'location', 'equipment']) 
             ->orderBy('created_at', 'desc')
             ->get();
         return response()->json($loans);
     }
 
     // 5. Zmiana statusu (Admin)
-   public function changeStatus(Request $request, $id)
-{
+    public function changeStatus(Request $request, $id)
+    {
     $request->validate(['status' => 'required']);
     
-    $loan = Loan::with('equipment')->findOrFail($id); // Załaduj relację equipment
+    $loan = Loan::with('equipment')->findOrFail($id); 
     $loan->status = $request->status;
 
     // Logika zwrotu sprzętu do bazy
@@ -130,5 +127,5 @@ class LoanController extends Controller
     $loan->save();
 
     return response()->json(['message' => 'Status zmieniony', 'status' => $loan->status]);
-}
+    }
 }
