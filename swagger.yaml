@@ -1,0 +1,687 @@
+openapi: 3.0.4
+info:
+  version: '1.0'
+  title: 'ZoneLog API (Urbex System)'
+  description: 'Dokumentacja API dla systemu ZoneLog. Zarządzanie sprzętem, lokacjami i wypożyczeniami.'
+  contact:
+    name: Admin
+    email: admin@zonelog.com
+servers:
+  - description: Serwer Lokalny (Laravel)
+    url: http://127.0.0.1:8000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    idParam:
+      name: id
+      in: path
+      description: ID obiektu
+      required: true
+      schema:
+        type: integer
+
+  schemas:
+    # --- AUTH ---
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          example: admin@zonelog.com
+        password:
+          type: string
+          format: password
+          example: secret
+
+    RegisterRequest:
+      type: object
+      required:
+        - name
+        - email
+        - password
+      properties:
+        name:
+          type: string
+          example: Nowy Użytkownik
+        email:
+          type: string
+          example: user@zonelog.com
+        password:
+          type: string
+          format: password
+          example: password123
+
+    TokenResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+          example: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...
+        token_type:
+          type: string
+          example: bearer
+        expires_in:
+          type: integer
+          example: 3600
+
+    ValidationError:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "The given data was invalid."
+        errors:
+          type: object
+          example: { "email": ["The email has already been taken."] }
+
+    # --- EQUIPMENT ---
+    # Schemat do odczytu (JSON)
+    EquipmentResource:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Licznik Geigera
+        description:
+          type: string
+          example: "Model radziecki, sprawny."
+        weight_kg:
+          type: number
+          example: 0.5
+        status:
+          type: string
+          enum: [available, maintenance, rented]
+          example: available
+        image_url:
+          type: string
+          nullable: true
+          example: "http://localhost:8000/storage/equipment/geiger.jpg"
+
+    # Schemat do zapisu (Multipart/Form-data)
+    EquipmentStoreRequest:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          example: Latarka UV
+        description:
+          type: string
+          example: Mocna latarka do poszukiwań.
+        weight_kg:
+          type: number
+          example: 0.2
+        status:
+          type: string
+          enum: [available, maintenance, rented]
+          default: available
+        image:
+          type: string
+          format: binary
+          description: Plik zdjęcia (JPG/PNG)
+
+    EquipmentCollection:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/EquipmentResource'
+
+    # --- LOCATIONS ---
+    LocationResource:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 10
+        name:
+          type: string
+          example: Opuszczony Szpital
+        description:
+          type: string
+          example: Wejście przez piwnicę.
+        latitude:
+          type: number
+          example: 52.2297
+        longitude:
+          type: number
+          example: 21.0122
+        status:
+          type: string
+          enum: [new, approved, rejected]
+          example: new
+        image_url:
+          type: string
+          nullable: true
+
+    # Schemat do zapisu lokacji (Multipart)
+    LocationStoreRequest:
+      type: object
+      required:
+        - name
+        - latitude
+        - longitude
+      properties:
+        name:
+          type: string
+          example: Stara Fabryka
+        description:
+          type: string
+          example: Dużo szkła, uwaga pod nogi.
+        latitude:
+          type: number
+          example: 50.0647
+        longitude:
+          type: number
+          example: 19.9450
+        image:
+          type: string
+          format: binary
+          description: Zdjęcie lokacji
+
+    LocationCollection:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocationResource'
+
+    # --- LOANS ---
+    LoanRequest:
+      type: object
+      required:
+        - start_date
+        - end_date
+      properties:
+        equipment_id:
+          type: integer
+          nullable: true
+          example: 1
+        location_id:
+          type: integer
+          nullable: true
+          example: 10
+        start_date:
+          type: string
+          format: date
+          example: '2026-06-01'
+        end_date:
+          type: string
+          format: date
+          example: '2026-06-05'
+
+    # --- 2FA ---
+    TwoFactorCodeRequest:
+      type: object
+      required:
+        - code
+      properties:
+        code:
+          type: string
+          example: "123456"
+
+    # --- USERS ---
+    UserResource:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 5
+        name:
+          type: string
+          example: Jan Kowalski
+        email:
+          type: string
+          example: jan@zonelog.com
+        role:
+          type: string
+          example: user
+
+security:
+  - bearerAuth: []
+
+paths:
+  # ================= AUTH =================
+  /api/login:
+    post:
+      tags: [Auth]
+      summary: Zaloguj się
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Zalogowano pomyślnie
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '401':
+          description: Błędne dane
+
+  /api/register:
+    post:
+      tags: [Auth]
+      summary: Rejestracja
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Konto utworzone
+        '422':
+          description: Błąd walidacji (np. email zajęty)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+
+  /api/logout:
+    post:
+      tags: [Auth]
+      summary: Wyloguj się
+      responses:
+        '200':
+          description: Wylogowano
+
+  /api/forgot-password:
+    post:
+      tags: [Auth]
+      summary: Reset hasła (Link)
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string, example: user@test.com }
+      responses:
+        '200': { description: Link wysłany }
+
+  /api/reset-password:
+    post:
+      tags: [Auth]
+      summary: Ustaw nowe hasło
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token: { type: string }
+                email: { type: string }
+                password: { type: string }
+      responses:
+        '200': { description: Hasło zmienione }
+
+  # ================= 2FA =================
+  /api/2fa/generate:
+    post:
+      tags: [2FA]
+      summary: Generuj kod QR
+      responses:
+        '200':
+          description: Kod QR SVG/String
+
+  /api/2fa/enable:
+    post:
+      tags: [2FA]
+      summary: Potwierdź i włącz 2FA
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TwoFactorCodeRequest'
+      responses:
+        '200': { description: 2FA Włączone }
+
+  /api/2fa/disable:
+    post:
+      tags: [2FA]
+      summary: Wyłącz 2FA
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password: { type: string }
+      responses:
+        '200': { description: 2FA Wyłączone }
+
+  # ================= PROFILE =================
+  /api/profile:
+    post:
+      tags: [Auth]
+      summary: Pobierz dane profilowe
+      responses:
+        '200':
+          description: Dane użytkownika
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResource'
+
+  # ================= EQUIPMENT =================
+  /api/equipment:
+    get:
+      tags: [Equipment]
+      summary: Pobierz listę sprzętu
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string }
+          description: Szukaj po nazwie
+        - in: query
+          name: status
+          schema: { type: string, enum: [available, maintenance, rented] }
+      responses:
+        '200':
+          description: Lista sprzętu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EquipmentCollection'
+    post:
+      tags: [Equipment]
+      summary: Dodaj sprzęt (z plikiem)
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EquipmentStoreRequest'
+      responses:
+        '201':
+          description: Sprzęt dodany
+        '422':
+          description: Błąd walidacji
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+
+  /api/equipment/{id}:
+    parameters:
+      - $ref: '#/components/parameters/idParam'
+    get:
+      tags: [Equipment]
+      summary: Szczegóły sprzętu
+      responses:
+        '200':
+          description: Szczegóły
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EquipmentResource'
+    post:
+      tags: [Equipment]
+      summary: Edytuj sprzęt (Używamy POST dla plików)
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EquipmentStoreRequest'
+      responses:
+        '200':
+          description: Zaktualizowano
+    delete:
+      tags: [Equipment]
+      summary: Usuń sprzęt
+      responses:
+        '200': { description: Usunięto }
+
+  /api/equipment/{id}/status:
+    patch:
+      tags: [Equipment]
+      summary: Szybka zmiana statusu
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string, enum: [available, maintenance, rented] }
+      responses:
+        '200': { description: Status zmieniony }
+
+  # ================= LOCATIONS =================
+  /api/locations:
+    get:
+      tags: [Locations]
+      summary: Lista lokacji
+      responses:
+        '200':
+          description: Lista
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationCollection'
+    post:
+      tags: [Locations]
+      summary: Dodaj lokację (z plikiem)
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LocationStoreRequest'
+      responses:
+        '201':
+          description: Utworzono
+
+  /api/public/locations:
+    get:
+      tags: [Locations]
+      summary: Publiczna lista (dla niezalogowanych)
+      security: []
+      responses:
+        '200':
+          description: Lista publiczna
+
+  /api/my-locations:
+    get:
+      tags: [Locations]
+      summary: Moje lokacje
+      responses:
+        '200':
+          description: Lista moich lokacji
+
+  /api/locations/{id}:
+    parameters:
+      - $ref: '#/components/parameters/idParam'
+    get:
+      tags: [Locations]
+      summary: Szczegóły lokacji
+      responses:
+        '200':
+          description: Szczegóły
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocationResource'
+    post:
+      tags: [Locations]
+      summary: Edytuj lokację
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LocationStoreRequest'
+      responses:
+        '200': { description: Zaktualizowano }
+    delete:
+      tags: [Locations]
+      summary: Usuń lokację
+      responses:
+        '200': { description: Usunięto }
+
+  /api/locations/{id}/status:
+    patch:
+      tags: [Locations]
+      summary: Zmień status lokacji (Moderacja)
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string, enum: [new, approved, rejected] }
+      responses:
+        '200': { description: Status zmieniony }
+
+  # ================= LOGS =================
+  /api/locations/{id}/logs:
+    parameters:
+      - $ref: '#/components/parameters/idParam'
+    get:
+      tags: [Locations]
+      summary: Logi lokacji
+      responses:
+        '200': { description: Lista wpisów }
+    post:
+      tags: [Locations]
+      summary: Dodaj wpis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                content: { type: string, example: "Znaleziono stare dokumenty" }
+      responses:
+        '201': { description: Wpis dodany }
+
+  /api/logs/{id}:
+    parameters:
+      - $ref: '#/components/parameters/idParam'
+    delete:
+      tags: [Locations]
+      summary: Usuń wpis
+      responses:
+        '200': { description: Usunięto }
+
+  # ================= LOANS =================
+  /api/loans:
+    get:
+      tags: [Loans]
+      summary: Moje wypożyczenia
+      responses:
+        '200': { description: Lista }
+    post:
+      tags: [Loans]
+      summary: Wypożycz sprzęt
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanRequest'
+      responses:
+        '200': { description: Wypożyczono }
+
+  /api/loans/{id}:
+    parameters:
+      - $ref: '#/components/parameters/idParam'
+    delete:
+      tags: [Loans]
+      summary: Anuluj/Oddaj
+      responses:
+        '200': { description: Usunięto }
+
+  /api/reservations:
+    post:
+      tags: [Loans]
+      summary: Rezerwacja lokacji
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanRequest'
+      responses:
+        '200': { description: Zarezerwowano }
+
+  # ================= ADMIN =================
+  /api/admin/stats:
+    get:
+      tags: [Admin]
+      summary: Statystyki systemu
+      responses:
+        '200':
+          description: Statystyki JSON
+
+  /api/users:
+    get:
+      tags: [Admin]
+      summary: Zarządzanie użytkownikami
+      parameters:
+        - in: query
+          name: email
+          schema: { type: string }
+          description: Szukaj po emailu
+      responses:
+        '200':
+          description: Lista userów
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserResource'
+
+  /api/users/{id}:
+    parameters:
+      - $ref: '#/components/parameters/idParam'
+    put:
+      tags: [Admin]
+      summary: Edytuj usera
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserResource'
+      responses:
+        '200': { description: Zaktualizowano }
+    delete:
+      tags: [Admin]
+      summary: Usuń usera
+      responses:
+        '200': { description: Usunięto }
+
+  /api/admin/loans:
+    get:
+      tags: [Admin]
+      summary: Wszystkie wypożyczenia (Admin)
+      responses:
+        '200': { description: Pełna lista wypożyczeń }
+
+  /api/admin/loans/{id}/status:
+    patch:
+      tags: [Admin]
+      summary: Zmień status wypożyczenia
+      parameters:
+        - $ref: '#/components/parameters/idParam'
+      responses:
+        '200': { description: Zmieniono }
